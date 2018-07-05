@@ -1,0 +1,78 @@
+package com.techx.tradex.common.utils;
+
+
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
+import java.sql.Timestamp;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import com.techx.tradex.common.exceptions.InvalidFormatException;
+
+public class ConvertUtils {
+    public static SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd");
+    public static SimpleDateFormat dataDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+    public static SimpleDateFormat dateFormatDisplay = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z");
+    public static SimpleDateFormat dateOnlyFormatDisplay = new SimpleDateFormat("yyyy-MM-dd");
+    public static SimpleDateFormat dataDateTimeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+    public static Date toDate(String date, String fieldName) {
+        try {
+        	if (date == null) return null;
+            return dateFormat.parse(date);
+        } catch (ParseException e) {
+            throw new InvalidFormatException(fieldName);
+        }
+    }
+
+    public static String fromTime(Timestamp timestamp) {
+        if (timestamp == null) return null;
+        return dateFormatDisplay.format(timestamp);
+    }
+
+    public static String fromDate(Date date) {
+        if (date == null) return null;
+        return dateOnlyFormatDisplay.format(date);
+    }
+    
+    public static Timestamp addDay(Timestamp timestamp, long days){
+    	Calendar calendar = Calendar.getInstance();
+        calendar.setTime(new java.sql.Date(timestamp.getTime()));
+        calendar.add(Calendar.DATE, (int) days);
+    	return new Timestamp(calendar.getTimeInMillis());
+    }
+    
+    public static Timestamp convertDateTime(String date, String time){
+    	try {
+    		return new Timestamp(dataDateFormat.parse(date + " " + time).getTime());
+        } catch (ParseException e) {
+            throw new InvalidFormatException(date + " " + time);
+        }
+    }
+    
+    public static Map<String, String> splitQuery(String query) throws UnsupportedEncodingException {
+        Map<String, String> query_pairs = new LinkedHashMap<String, String>();
+        String[] pairs = query.split("&");
+        for (String pair : pairs) {
+            int idx = pair.indexOf("=");
+            query_pairs.put(URLDecoder.decode(pair.substring(0, idx), "EUC-KR"), URLDecoder.decode(pair.substring(idx + 1), "EUC-KR"));
+        }
+        return query_pairs;
+    }
+    
+    public static Timestamp fromString(String datetime){
+    	try {
+    		return new Timestamp(dataDateTimeFormat.parse(datetime).getTime());
+        } catch (ParseException e) {
+            throw new InvalidFormatException(datetime);
+        }
+    }
+
+    public interface IConvertType<T, S> {
+        T from(S s);
+    }
+}
