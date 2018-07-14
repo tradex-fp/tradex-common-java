@@ -11,6 +11,5 @@ public enum ErrorCodeEnums {
     HTS_ERROR,
     INVALID_FORMAT,
     INVALID_VALUE,
-    EMPTY_VALUE
-    ;
+    EMPTY_VALUE;
 }
