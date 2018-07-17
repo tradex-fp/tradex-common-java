@@ -1,12 +1,11 @@
 package com.techx.tradex.common.exceptions;
 
-import java.util.List;
-
 import com.techx.tradex.common.constants.ErrorCodeEnums;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -29,7 +28,6 @@ public class GeneralException extends RuntimeException {
         this.source = source;
         return this;
     }
-
 
 
     public synchronized Throwable getCause() {

@@ -7,24 +7,24 @@ import java.util.Date;
 
 public class TimeUtils {
 
-    public static Date todayBegin () {
+    public static Date todayBegin() {
         return startOfPrevious(0);
     }
 
-    public static Date todayEnd () {
+    public static Date todayEnd() {
         return endOfPrevious(0);
     }
 
-    public static Date yesterdayBegin () {
+    public static Date yesterdayBegin() {
         return startOfPrevious(1);
     }
 
-    public static Date yesterdayEnd () {
+    public static Date yesterdayEnd() {
         return endOfPrevious(1);
     }
 
     public static Date previous(int range) {
-        return new Date(System. currentTimeMillis() - ((long)range) * 86400000l );
+        return new Date(System.currentTimeMillis() - ((long) range) * 86400000l);
     }
 
     public static Date endOfPrevious(int range) {

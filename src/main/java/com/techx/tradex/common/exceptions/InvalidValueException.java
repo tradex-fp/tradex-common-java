@@ -1,9 +1,9 @@
 package com.techx.tradex.common.exceptions;
 
 
-import java.util.Collections;
-
 import com.techx.tradex.common.constants.ErrorCodeEnums;
+
+import java.util.Collections;
 
 public class InvalidValueException extends InvalidParameterException {
     public InvalidValueException(String fieldName) {
