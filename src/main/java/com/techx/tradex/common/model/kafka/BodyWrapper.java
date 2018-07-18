@@ -8,11 +8,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.io.IOException;
-import java.util.Collection;
 
 @Data
 @AllArgsConstructor
-@JsonSerialize()
+@JsonSerialize(using = BodyWrapper.Seralizer.class)
 public class BodyWrapper implements Body {
     private Object realBody;
 
@@ -20,24 +19,14 @@ public class BodyWrapper implements Body {
     public String getPartitionKey() {
         if (realBody instanceof Body) {
             return ((Body) realBody).getPartitionKey();
-        } else if (realBody instanceof Collection && !((Collection) realBody).isEmpty()) {
-            Object firstItem = ((Collection) realBody).stream().findFirst().get();
-            if (firstItem instanceof Body) {
-                return ((Body) firstItem).getPartitionKey();
-            }
         }
-        return null;
+        return this.getClass().getSimpleName();
     }
 
     @Override
     public String getMessageKey() {
         if (realBody instanceof Body) {
             return ((Body) realBody).getMessageKey();
-        } else if (realBody instanceof Collection && !((Collection) realBody).isEmpty()) {
-            Object firstItem = ((Collection) realBody).stream().findFirst().get();
-            if (firstItem instanceof Body) {
-                return ((Body) firstItem).getMessageKey();
-            }
         }
         return null;
     }
