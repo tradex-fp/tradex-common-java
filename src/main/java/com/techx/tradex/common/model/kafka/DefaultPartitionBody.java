@@ -1,11 +1,10 @@
 package com.techx.tradex.common.model.kafka;
 
-public interface DefaultParitionBody extends Body {
+public interface DefaultPartitionBody extends Body {
     default String getPartitionKey() {
-        return this.getClass().getSimpleName();
-    }
-
-    default String getMessageKey() {
         return null;
+    }
+    default String getMessageKey() {
+        return this.getClass().getSimpleName();
     }
 }

@@ -20,7 +20,7 @@ public class BodyWrapper implements Body {
         if (realBody instanceof Body) {
             return ((Body) realBody).getPartitionKey();
         }
-        return this.getClass().getSimpleName();
+        return null;
     }
 
     @Override
@@ -28,7 +28,7 @@ public class BodyWrapper implements Body {
         if (realBody instanceof Body) {
             return ((Body) realBody).getMessageKey();
         }
-        return null;
+        return this.getClass().getSimpleName();
     }
 
     public static class Seralizer extends StdSerializer<BodyWrapper> {
