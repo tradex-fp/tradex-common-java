@@ -1,5 +1,6 @@
 package com.techx.tradex.common.model.kafka;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Data;
@@ -36,6 +37,7 @@ public class Message {
         return message;
     }
 
+    @JsonIgnore
     public String getPartitionKey() {
         if (this.data instanceof Body) {
             return ((Body) this.data).getPartitionKey();
@@ -43,6 +45,7 @@ public class Message {
         return null;
     }
 
+    @JsonIgnore
     public String getMessageKey() {
         if (this.data instanceof Body) {
             return ((Body) this.data).getMessageKey();
