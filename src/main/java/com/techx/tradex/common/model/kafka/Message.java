@@ -12,6 +12,7 @@ import java.util.UUID;
 public class Message {
     private MessageTypeEnum messageType;
     private String sourceId;
+    private String transactionId;
     private String messageId;
     private String uri;
     private ResponseDestination responseDestination;

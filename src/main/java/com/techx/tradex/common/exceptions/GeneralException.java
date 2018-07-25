@@ -11,15 +11,16 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GeneralException extends RuntimeException {
-    private String code = ErrorCodeEnums.INTERNAL_SERVER_ERROR.name();
-    private List<String> messageParams;
-    private Throwable source;
+    protected String code = ErrorCodeEnums.INTERNAL_SERVER_ERROR.name();
+    protected List<String> messageParams;
+    protected Throwable source;
 
     public GeneralException(String code, List<String> messageParams) {
         this.code = code;
         this.messageParams = messageParams;
     }
 
+    @Override
     public String getMessage() {
         return this.code;
     }
@@ -29,7 +30,7 @@ public class GeneralException extends RuntimeException {
         return this;
     }
 
-
+    @Override
     public synchronized Throwable getCause() {
         return this.source;
     }
