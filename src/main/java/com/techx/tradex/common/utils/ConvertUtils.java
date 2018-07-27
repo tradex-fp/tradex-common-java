@@ -39,6 +39,11 @@ public class ConvertUtils {
         return dateOnlyFormatDisplay.format(date);
     }
 
+    public static String fromDateTime(Date date) {
+        if (date == null) return null;
+        return dataDateTimeFormat.format(date);
+    }
+
     public static Timestamp addDay(Timestamp timestamp, long days) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(new java.sql.Date(timestamp.getTime()));
