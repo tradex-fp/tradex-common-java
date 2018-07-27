@@ -7,6 +7,8 @@ import java.util.Date;
 
 public class TimeUtils {
 
+    public static final long DAY_IN_MS = 86400000;
+
     public static Date todayBegin() {
         return startOfPrevious(0);
     }
