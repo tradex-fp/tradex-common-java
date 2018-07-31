@@ -2,6 +2,8 @@ package com.techx.tradex.common.utils;
 
 
 import java.sql.Timestamp;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -59,5 +61,14 @@ public class TimeUtils {
 
     public static boolean sameDay(Timestamp t1, Timestamp t2) {
         return getStartOfDate(new Date(t1.getTime())).getTime() == getStartOfDate(new Date(t2.getTime())).getTime();
+    }
+
+    public static Date getCurrentDateFromTime(String time) {
+        Calendar calendar = Calendar.getInstance();
+        LocalTime localTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("HH:mm:ss"));
+        calendar.set(Calendar.HOUR_OF_DAY, localTime.getHour());
+        calendar.set(Calendar.MINUTE, localTime.getMinute());
+        calendar.set(Calendar.SECOND, localTime.getSecond());
+        return calendar.getTime();
     }
 }
