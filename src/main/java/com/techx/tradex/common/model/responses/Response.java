@@ -1,7 +1,10 @@
 package com.techx.tradex.common.model.responses;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.techx.tradex.common.exceptions.GeneralException;
 import com.techx.tradex.common.exceptions.SubErrorsException;
+import com.techx.tradex.common.model.kafka.Body;
+import com.techx.tradex.common.model.kafka.DefaultPartitionBody;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,7 +14,7 @@ import java.util.HashMap;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Response<T> {
+public class Response<T> implements DefaultPartitionBody {
     private T data;
     private Status status;
 
@@ -21,6 +24,15 @@ public class Response<T> {
 
     public Response(Status status) {
         this.status = status;
+    }
+
+    @JsonIgnore
+    @Override
+    public String getMessageKey() {
+        if (data != null && data instanceof Body) {
+            return ((Body) data).getMessageKey();
+        }
+        return null;
     }
 
     public static Response<?> fromException(Throwable e) {

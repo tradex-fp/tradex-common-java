@@ -8,6 +8,7 @@ import java.text.SimpleDateFormat;
 public class DefaultUtils {
     public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMdd");
     public static final SimpleDateFormat ES_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd'T'hh:mm:ssZ");
+    public static final SimpleDateFormat FB_DATE_FORMAT = new SimpleDateFormat("MM/dd/yyyy");
     public static final IValidator<String> DATE_FORMAT_VALIDATOR = i -> {
         try {
             return DATE_FORMAT.parse(i);

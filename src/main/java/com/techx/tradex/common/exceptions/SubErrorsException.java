@@ -23,7 +23,7 @@ public class SubErrorsException extends GeneralException {
     }
 
     public SubErrorsException(String code) {
-        super(code, null);
+        super(code);
     }
 
     public SubErrorsException(String code, List<String> messageParams) {

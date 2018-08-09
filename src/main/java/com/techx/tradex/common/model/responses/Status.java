@@ -1,12 +1,13 @@
 package com.techx.tradex.common.model.responses;
 
+import com.techx.tradex.common.model.kafka.DefaultPartitionBody;
 import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Data
-public class Status {
+public class Status implements DefaultPartitionBody {
     private String code;
     private List<String> messageParams;
     private List<Error> errors = new ArrayList<>();
