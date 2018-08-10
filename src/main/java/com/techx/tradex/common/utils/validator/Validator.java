@@ -4,6 +4,7 @@ package com.techx.tradex.common.utils.validator;
 import com.techx.tradex.common.exceptions.FieldError;
 import com.techx.tradex.common.exceptions.InvalidParameterException;
 import lombok.Data;
+import rx.Observer;
 
 import java.util.Arrays;
 import java.util.List;
@@ -15,6 +16,7 @@ public abstract class Validator<T> {
     protected String fieldName;
     protected T fieldValue;
     protected boolean throwOnFail = true;
+    protected Observer<?> observer;
 
     public Validator notThrowOnFail() {
         this.throwOnFail = false;

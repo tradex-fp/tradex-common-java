@@ -1,0 +1,99 @@
+package com.techx.tradex.common.handler;
+
+import com.techx.tradex.common.exceptions.GeneralException;
+import com.techx.tradex.common.exceptions.UriNotFoundException;
+import com.techx.tradex.common.model.kafka.Message;
+import com.techx.tradex.common.model.kafka.MessageTypeEnum;
+import com.techx.tradex.common.model.responses.Response;
+import com.techx.tradex.common.utils.LambdaExceptionUtil;
+import com.techx.tradex.common.utils.Pair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import rx.Observable;
+
+import java.io.IOException;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+public class CommonRequestHandler extends KafkaSendOutHandler {
+    private static final Logger log = LoggerFactory.getLogger(CommonRequestHandler.class);
+
+    private LambdaExceptionUtil.Function_WithExceptions<Message, Observable, Exception> processWithException;
+    private Function<Message, Observable> process;
+
+    public CommonRequestHandler(
+            LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut
+            , LambdaExceptionUtil.Function_WithExceptions<Message, Observable, Exception> process
+            , String commonSendOut
+        ) {
+        this.sendOut = sendOut;
+        this.processWithException = process;
+        this.commonSendOut = commonSendOut;
+    }
+
+    public CommonRequestHandler(
+            LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut
+            , Function<Message, Observable> process
+            , String commonSendOut
+    ) {
+        this.sendOut = sendOut;
+        this.process = process;
+        this.commonSendOut = commonSendOut;
+    }
+
+    public void process(Supplier<Message> messageProvider, Consumer<Exception> logError) {
+        try {
+            Message message = messageProvider.get();
+            Observable<?> observable = null;
+            try {
+                if (process != null) {
+                    observable = process.apply(message);
+                } else {
+                    observable = processWithException.apply(message);
+                }
+                if (observable == null) {
+                    this.response(message, getErrorMessage(new UriNotFoundException()));
+                    return;
+                }
+                observable.subscribe(
+                        data -> this.response(message, new Response<>(data)),
+                        e -> this.response(message, getErrorMessage(e))
+                );
+            } catch (Exception e) {
+                log.error("exception while processing message", e);
+                this.response(message, new Response<>(getErrorMessage(e)));
+            }
+        } catch (Exception e) {
+            try {
+                logError.accept(e);
+            } catch (Exception ex) {
+                log.error("There is an message cannot read as String", e);
+            }
+        }
+    }
+
+    private void response(Message message, Response response) {
+        if (message.getResponseDestination() != null) {
+            message.setMessageType(MessageTypeEnum.RESPONSE);
+            message.setData(response);
+            message.setUri(message.getResponseDestination().getUri());
+            try {
+                this.sendOut.accept(new Pair<>(this.getTopic(message.getResponseDestination().getTopic()), message));
+            } catch (Exception e) {
+                log.error("error while sending ou response", e);
+            }
+        }
+    }
+
+    private Response getErrorMessage(Throwable e) {
+        if (e instanceof GeneralException) {
+            if (((GeneralException) e).getSource() != null) {
+                log.error("error while processing request", ((GeneralException) e).getSource());
+            } else {
+                log.error("error while processing request", e);
+            }
+        }
+        return Response.fromException(e);
+    }
+}

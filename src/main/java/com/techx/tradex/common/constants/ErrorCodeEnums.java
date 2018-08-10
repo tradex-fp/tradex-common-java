@@ -15,5 +15,6 @@ public enum ErrorCodeEnums {
     VALUE_MUST_GREATER,
     VALUE_MUST_LESS_OR_EQUAL,
     VALUE_MUST_LESS,
+    TOKEN_EXPIRED,
     EMPTY_VALUE;
 }
