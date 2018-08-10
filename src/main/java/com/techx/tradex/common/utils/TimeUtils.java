@@ -82,7 +82,7 @@ public class TimeUtils {
     }
 
 
-    public static Date getStartMonth(Date date) {
+    public static Date getStartOfMonth(Date date) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.set(Calendar.DATE, 1);
@@ -103,7 +103,7 @@ public class TimeUtils {
         c.set(Calendar.MILLISECOND, 999);
         return c.getTime();
     }
-    
+
     public static boolean sameDay(Timestamp t1, Timestamp t2) {
         return getStartOfDate(new Date(t1.getTime())).getTime() == getStartOfDate(new Date(t2.getTime())).getTime();
     }
