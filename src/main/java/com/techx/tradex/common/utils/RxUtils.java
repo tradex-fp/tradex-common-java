@@ -38,6 +38,22 @@ public class RxUtils {
         });
     }
 
+    public static <T, F> void handleFuture(
+            CompletableFuture<F> future
+            , Observer<T> observer
+            , Consumer<F> func
+            , Consumer<Throwable> errorHandler
+    ) {
+        future.handleAsync((data, err) -> {
+            if (err != null) {
+                errorHandler.accept(err);
+                return null;
+            }
+            func.accept(data);
+            return data;
+        });
+    }
+
     public static <T, F> void handleFutureError(
             CompletableFuture<F> future
             , Observer<T> observer
