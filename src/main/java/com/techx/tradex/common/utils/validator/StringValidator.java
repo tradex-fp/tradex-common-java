@@ -12,7 +12,7 @@ import java.text.ParseException;
 public class StringValidator extends Validator<String> {
     public static final IValidator<String> DATE_FORMAT_CHECK = s -> {
         try {
-            return DefaultUtils.DATE_FORMAT.parse(s);
+            return DefaultUtils.DATE_FORMAT().parse(s);
         } catch (ParseException e) {
             return null;
         }

@@ -14,16 +14,30 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class ConvertUtils {
-    public static SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd");
-    public static SimpleDateFormat dataDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-    public static SimpleDateFormat dateFormatDisplay = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z");
-    public static SimpleDateFormat dateOnlyFormatDisplay = new SimpleDateFormat("yyyy-MM-dd");
-    public static SimpleDateFormat dataDateTimeFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    public static SimpleDateFormat dateFormat() {
+        return new SimpleDateFormat("yyyyMMdd");
+    }
+
+    public static SimpleDateFormat dataDateFormat() {
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm");
+    }
+
+    public static SimpleDateFormat dateFormatDisplay() {
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z");
+    }
+
+    public static SimpleDateFormat dateOnlyFormatDisplay() {
+        return new SimpleDateFormat("yyyy-MM-dd");
+    }
+
+    public static SimpleDateFormat dataDateTimeFormat() {
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    }
 
     public static Date toDate(String date, String fieldName) {
         try {
             if (date == null) return null;
-            return dateFormat.parse(date);
+            return dateFormat().parse(date);
         } catch (ParseException e) {
             throw new InvalidFormatException(fieldName);
         }
@@ -32,7 +46,7 @@ public class ConvertUtils {
     public static Date toDate(String date) {
         try {
             if (date == null) return null;
-            return dateOnlyFormatDisplay.parse(date);
+            return dateOnlyFormatDisplay().parse(date);
         } catch (ParseException e) {
             return null;
         }
@@ -40,17 +54,17 @@ public class ConvertUtils {
 
     public static String fromTime(Timestamp timestamp) {
         if (timestamp == null) return null;
-        return dateFormatDisplay.format(timestamp);
+        return dateFormatDisplay().format(timestamp);
     }
 
     public static String fromDate(Date date) {
         if (date == null) return null;
-        return dateOnlyFormatDisplay.format(date);
+        return dateOnlyFormatDisplay().format(date);
     }
 
     public static String fromDateTime(Date date) {
         if (date == null) return null;
-        return dataDateTimeFormat.format(date);
+        return dataDateTimeFormat().format(date);
     }
 
     public static Timestamp addDay(Timestamp timestamp, long days) {
@@ -62,7 +76,7 @@ public class ConvertUtils {
 
     public static Timestamp convertDateTime(String date, String time) {
         try {
-            return new Timestamp(dataDateFormat.parse(date + " " + time).getTime());
+            return new Timestamp(dataDateFormat().parse(date + " " + time).getTime());
         } catch (ParseException e) {
             throw new InvalidFormatException(date + " " + time);
         }
@@ -80,7 +94,7 @@ public class ConvertUtils {
 
     public static Timestamp fromString(String datetime) {
         try {
-            return new Timestamp(dataDateTimeFormat.parse(datetime).getTime());
+            return new Timestamp(dataDateTimeFormat().parse(datetime).getTime());
         } catch (ParseException e) {
             throw new InvalidFormatException(datetime);
         }

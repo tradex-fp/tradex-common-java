@@ -16,7 +16,7 @@ public abstract class BaseObservableTxFactory {
     }
 
     public final <T, F> Observable<T> create(CompletableFuture<F> completableFuture, BiConsumer<Observer<? super T>, F> f) {
-        return new ObservableTx(this, subscriber ->
+        return new ObservableTx<>(this, subscriber ->
             completableFuture.handleAsync((data, err) -> {
                 if (err != null) {
                     subscriber.onError(err);
