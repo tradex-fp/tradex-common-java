@@ -8,6 +8,7 @@ import rx.Observer;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 
 @Data
 public abstract class Validator<T> {
@@ -17,6 +18,12 @@ public abstract class Validator<T> {
     protected T fieldValue;
     protected boolean throwOnFail = true;
     protected Observer<?> observer;
+    protected Consumer<Object> consumer;
+
+    public Validator consume(Consumer<Object> consumer) {
+        this.consumer = consumer;
+        return this;
+    }
 
     public Validator notThrowOnFail() {
         this.throwOnFail = false;
@@ -28,8 +35,12 @@ public abstract class Validator<T> {
         this.fieldValue = fieldValue;
     }
 
+    public boolean isError() {
+        return this.exception != null && !this.exception.getErrors().isEmpty();
+    }
+
     public void doThrow() {
-        if (this.exception == null || this.exception.getErrors().isEmpty()) {
+        if (!this.isError()) {
             return;
         }
         throw this.exception;
@@ -68,6 +79,9 @@ public abstract class Validator<T> {
         Object transformed = this.doCheck();
         if (this.throwOnFail) {
             this.doThrow();
+        }
+        if (!this.isError() && this.consumer != null && transformed != null) {
+            this.consumer.accept(transformed);
         }
         return transformed;
     }
