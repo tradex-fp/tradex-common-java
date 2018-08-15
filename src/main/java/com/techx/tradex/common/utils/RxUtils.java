@@ -4,11 +4,18 @@ import com.techx.tradex.common.exceptions.GeneralException;
 import rx.Observable;
 import rx.Observer;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class RxUtils {
+    private RxUtils() {
+    }
+
     public static <T> void onNext(Observer<T> subject, T data) {
         subject.onNext(data);
         subject.onCompleted();
@@ -38,9 +45,8 @@ public class RxUtils {
         });
     }
 
-    public static <T, F> void handleFuture(
+    public static <F> void handleFuture(
             CompletableFuture<F> future
-            , Observer<T> observer
             , Consumer<F> func
             , Consumer<Throwable> errorHandler
     ) {
@@ -52,6 +58,41 @@ public class RxUtils {
             func.accept(data);
             return data;
         });
+    }
+
+    /**
+     * handle multiple futures
+     * @param func: when you want to end operation then just call operator.operate()
+     * @param finish: this method will be called when all futures has been consumed and end is ot yet reached.
+     * @param futures: array of futures
+     */
+    public static <T> void handleFutures(
+            Observer<T> observer
+            , BiConsumer<Object, Operator> func
+            , Consumer<List<Object>> finish
+            , CompletableFuture<? extends Object>... futures
+    ) {
+        List<Object> results = new ArrayList<>();
+        AtomicBoolean end = new AtomicBoolean(false);
+        Operator operator = () -> end.set(true);
+        for(CompletableFuture<? extends Object> future : futures) {
+            future.handleAsync((data, err) -> {
+                results.add(data);
+                if (!end.get()) {
+                    if (err != null) {
+                        onError(observer, err);
+                        operator.operate();
+                        return null;
+                    }
+                    func.accept(data, operator);
+                }
+                if (!end.get() && results.size() == futures.length) {
+                    finish.accept(results);
+                }
+                return data;
+            });
+        }
+
     }
 
     public static <T, F> void handleFutureError(
