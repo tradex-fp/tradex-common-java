@@ -9,10 +9,10 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-
-public abstract class ObservableTxFactory {
+@SuppressWarnings("squid:S1610")
+public abstract class BaseObservableTxFactory {
     public final <T> Observable<T> create(Observable.OnSubscribe<T> f) {
-        return new ObservableTx<>(this, f);
+        return new ObservableTx(this, f);
     }
 
     public final <T, F> Observable<T> create(CompletableFuture<F> completableFuture, BiConsumer<Observer<? super T>, F> f) {
@@ -35,7 +35,7 @@ public abstract class ObservableTxFactory {
     }
 
     public final <T> void transform(Subject<T, ?> subject, Consumer<Subject<T, ?>> f) {
-        new ObservableTx<>(this, os -> f.accept(subject));
+        new ObservableTx(this, os -> f.accept(subject));
     }
 
     /**
@@ -65,17 +65,17 @@ public abstract class ObservableTxFactory {
     }
 
     private static class ObservableTx<T> extends Observable<T> {
-        public ObservableTx(ObservableTxFactory observableTxFactory, OnSubscribe<T> f) {
+        public ObservableTx(BaseObservableTxFactory observableTxFactory, OnSubscribe<T> f) {
             super(new OnSubscribeDecorator<>(observableTxFactory, f));
         }
     }
 
     private static class OnSubscribeDecorator<T> implements Observable.OnSubscribe<T> {
 
-        private final ObservableTxFactory observableTxFactory;
+        private final BaseObservableTxFactory observableTxFactory;
         private final Observable.OnSubscribe<T> onSubscribe;
 
-        OnSubscribeDecorator(final ObservableTxFactory observableTxFactory, final Observable.OnSubscribe<T> s) {
+        OnSubscribeDecorator(final BaseObservableTxFactory observableTxFactory, final Observable.OnSubscribe<T> s) {
             this.onSubscribe = s;
             this.observableTxFactory = observableTxFactory;
         }
