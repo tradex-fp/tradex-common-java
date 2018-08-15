@@ -38,6 +38,15 @@ public class ConvertUtils {
         }
     }
 
+    public static Date toDate(String date, SimpleDateFormat dateFormat) {
+        try {
+            if (date == null) return null;
+            return dateFormat.parse(date);
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
     public static String fromTime(Timestamp timestamp) {
         if (timestamp == null) return null;
         return dateFormatDisplay.format(timestamp);
