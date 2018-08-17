@@ -4,8 +4,13 @@ import com.techx.tradex.common.utils.validator.IValidator;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 public class DefaultUtils {
+    private DefaultUtils() {
+    }
+
     public static final SimpleDateFormat DATE_FORMAT() {
         return new SimpleDateFormat("yyyyMMdd");
     }
@@ -16,6 +21,14 @@ public class DefaultUtils {
 
     public static final SimpleDateFormat FB_DATE_FORMAT() {
         return new SimpleDateFormat("MM/dd/yyyy");
+    }
+
+    public static final DateTimeFormatter FRIEDNLY_DATE_FORMAT() {
+        return DateTimeFormatter.ISO_DATE_TIME;
+    }
+
+    public static final String friendlyFormat(Date date) {
+        return FRIEDNLY_DATE_FORMAT().toFormat().format(date);
     }
 
     public static final IValidator<String> DATE_FORMAT_VALIDATOR = i -> {
