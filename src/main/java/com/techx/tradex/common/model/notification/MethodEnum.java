@@ -2,5 +2,5 @@ package com.techx.tradex.common.model.notification;
 
 
 public enum MethodEnum {
-    KAKAO, EMAIL;
+    KAKAO, EMAIL, ONESIGNAL;
 }
