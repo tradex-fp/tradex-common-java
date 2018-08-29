@@ -114,6 +114,7 @@ public class TimeUtils {
         calendar.set(Calendar.HOUR_OF_DAY, localTime.getHour());
         calendar.set(Calendar.MINUTE, localTime.getMinute());
         calendar.set(Calendar.SECOND, localTime.getSecond());
+        calendar.set(Calendar.MILLISECOND, 0);
         return calendar.getTime();
     }
 }
