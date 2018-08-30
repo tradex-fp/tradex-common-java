@@ -41,6 +41,11 @@ public class KafkaSendOutHandler {
         return null;
     }
 
+    public void sendMessageNoResponse(String topic, String uri, Object content) throws IOException {
+        Message message = createMessage(MessageTypeEnum.MESSAGE, uri, null, null, sourceId, content, false);
+        sendOut.accept(new Pair<>(this.getTopic(topic), message));
+    }
+
     public Message sendMessage(String topic, String uri, Object content, String responseTopic) throws IOException {
         return this.sendMessage(topic, uri, this.sourceId, content, responseTopic);
     }
