@@ -112,4 +112,8 @@ public class ConvertUtils {
     public interface IConvertType<T, S> {
         T from(S s);
     }
+
+    public static String removeAllSpaceAndTab(String input) {
+        return input.replaceAll("\\s", "");
+    }
 }
