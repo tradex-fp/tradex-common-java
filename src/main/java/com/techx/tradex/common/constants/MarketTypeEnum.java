@@ -2,7 +2,7 @@ package com.techx.tradex.common.constants;
 
 public enum MarketTypeEnum {
 
-    HOSE("01", "HOSE"), UPCOM("31", "UPCOM"), HNX("11", "HNX"), ETF("04", "ETF"), FUND("03", "Fund");
+    HOSE("01", "HOSE"), UPCOM("31", "UPCOM"), HNX("11", "HNX"), ETF("04", "ETF"), FUND("03", "FUND");
 
     private String exchange;
     private String description;
