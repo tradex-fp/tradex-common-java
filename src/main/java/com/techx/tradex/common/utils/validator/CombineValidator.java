@@ -32,7 +32,13 @@ public class CombineValidator extends Validator {
             if (p.getRight() != null) {
                 p.getRight().accept(result);
             }
+            if (p.getLeft().isError()) {
+                this.addError(p.getLeft().getException().getErrors().get(0));
+            }
         });
+        if (this.isError()) {
+            doThrow();
+        }
         return null;
     }
 }

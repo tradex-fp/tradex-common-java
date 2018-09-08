@@ -34,6 +34,15 @@ public class ConvertUtils {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     }
 
+    public static Date toBaseDate(String date) {
+        try {
+            if (date == null) return null;
+            return TimeUtils.getEndOfDate(dateFormat().parse(date));
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
     public static Date toDate(String date, String fieldName) {
         try {
             if (date == null) return null;
