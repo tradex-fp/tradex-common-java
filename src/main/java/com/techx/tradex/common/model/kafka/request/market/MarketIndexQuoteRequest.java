@@ -1,13 +1,14 @@
 package com.techx.tradex.common.model.kafka.request.market;
 
 import com.techx.tradex.common.constants.Common;
+import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.validator.CombineValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
 
 @Data
-public class MarketIndexQuoteRequest {
+public class MarketIndexQuoteRequest extends BaseAfterLoginRequest {
     private String indexCode;
     private String baseTime = Common.DEFAULT_MTS_BASE_TIME;
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;

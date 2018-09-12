@@ -1,10 +1,11 @@
 package com.techx.tradex.common.model.kafka.request.market;
 
 import com.techx.tradex.common.constants.Common;
+import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import lombok.Data;
 
 @Data
-public class MarketListedStockRequest {
+public class MarketListedStockRequest extends BaseAfterLoginRequest {
 
     private String marketType;
     private String securitiesType;

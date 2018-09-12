@@ -2,6 +2,7 @@ package com.techx.tradex.common.model.kafka.request.market;
 
 import com.techx.tradex.common.constants.Common;
 import com.techx.tradex.common.constants.PeriodType;
+import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.DefaultUtils;
 import com.techx.tradex.common.utils.validator.CombineValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
@@ -11,7 +12,7 @@ import lombok.Data;
 import java.util.Date;
 
 @Data
-public class MarketStockPeriodRequest {
+public class MarketStockPeriodRequest extends BaseAfterLoginRequest {
     private String stockCode;
     private PeriodType periodType;
     private String baseDate = Common.DEFAULT_MTS_BASE_DATE;

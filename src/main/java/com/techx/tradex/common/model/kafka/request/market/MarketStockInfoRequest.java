@@ -1,10 +1,11 @@
 package com.techx.tradex.common.model.kafka.request.market;
 
+import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
 
 @Data
-public class MarketStockInfoRequest {
+public class MarketStockInfoRequest extends BaseAfterLoginRequest {
     private String stockCode;
 
     public void validate() {

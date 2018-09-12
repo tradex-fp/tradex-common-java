@@ -1,6 +1,7 @@
 package com.techx.tradex.common.model.kafka.request.market;
 
 import com.techx.tradex.common.constants.Common;
+import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.DefaultUtils;
 import com.techx.tradex.common.utils.validator.CombineValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
@@ -10,7 +11,7 @@ import lombok.Data;
 import java.util.Date;
 
 @Data
-public class MarketEtfIndexDailyRequest {
+public class MarketEtfIndexDailyRequest extends BaseAfterLoginRequest {
 
     private String etfCode;
     private String baseDate = Common.DEFAULT_MTS_BASE_DATE;

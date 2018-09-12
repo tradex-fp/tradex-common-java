@@ -1,13 +1,14 @@
 package com.techx.tradex.common.model.kafka.request.market;
 
 import com.techx.tradex.common.constants.Common;
+import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.validator.CombineValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
 
 @Data
-public class MarketPutThroughDealRequest {
+public class MarketPutThroughDealRequest extends BaseAfterLoginRequest {
 
     private String marketType;
     private Integer offSet = Common.DEFAULT_MTS_OFFSET;
