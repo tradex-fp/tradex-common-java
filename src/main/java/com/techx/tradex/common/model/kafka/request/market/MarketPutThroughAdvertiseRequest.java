@@ -1,5 +1,6 @@
 package com.techx.tradex.common.model.kafka.request.market;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.techx.tradex.common.constants.Common;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.validator.CombineValidator;
@@ -8,6 +9,7 @@ import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
 
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class MarketPutThroughAdvertiseRequest extends BaseAfterLoginRequest {
 
     private String marketType;

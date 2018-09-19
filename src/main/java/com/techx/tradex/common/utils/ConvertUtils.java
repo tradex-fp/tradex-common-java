@@ -129,4 +129,8 @@ public class ConvertUtils {
     public static String addColonToTime(String time) {
         return time.replaceAll("..(?!$)", "$0:");
     }
+
+    public static String removeColonFromTime(String time) {
+        return time.replace(":", "");
+    }
 }
