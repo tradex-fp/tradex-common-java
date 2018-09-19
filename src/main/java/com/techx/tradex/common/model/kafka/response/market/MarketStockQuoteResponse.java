@@ -16,4 +16,5 @@ public class MarketStockQuoteResponse {
     private int matchingVolume;
     private String matchedBy;
     private String ceilingFloorEqual;
+    private int sequence;
 }

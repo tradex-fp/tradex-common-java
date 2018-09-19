@@ -125,4 +125,8 @@ public class ConvertUtils {
     public static String removeAllSpaceAndTab(String input) {
         return input.replaceAll("\\s", "");
     }
+
+    public static String addColonToTime(String time) {
+        return time.replaceAll("..(?!$)", "$0:");
+    }
 }

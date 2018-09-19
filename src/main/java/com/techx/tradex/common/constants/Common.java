@@ -10,8 +10,10 @@ public class Common {
     public static final int DEFAULT_MTS_PAGE_SIZE = 20;
     public static final String DEFAULT_MTS_BASE_STOCK_CODE = "000";
     public static final int DEFAULT_MTS_BASE_SEQUENCE = 0;
+    public static final int DEFAULT_MTS_BASE_SEQUENCE_DESC = Integer.MAX_VALUE;
     public static final int DEFAULT_MTS_OFFSET = 0;
     public static final String DEFAULT_MTS_BASE_DATE = new SimpleDateFormat("yyyyMMdd").format(Calendar.getInstance().getTime());
-    public static final String DEFAULT_MTS_BASE_TIME = "08:00:00";
+    public static final String DEFAULT_MTS_BASE_TIME = "080000";
+    public static final String DEFAULT_MTS_BASE_TIME_DESC = "200000";
 
 }
