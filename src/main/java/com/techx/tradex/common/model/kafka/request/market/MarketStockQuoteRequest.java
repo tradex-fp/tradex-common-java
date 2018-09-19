@@ -11,8 +11,8 @@ import lombok.Data;
 public class MarketStockQuoteRequest extends BaseAfterLoginRequest {
 
     private String stockCode;
-    private String baseTime = Common.DEFAULT_MTS_BASE_TIME;
-    private Integer sequence = Common.DEFAULT_MTS_BASE_SEQUENCE;
+    private String baseTime = Common.DEFAULT_MTS_BASE_TIME_DESC;
+    private Integer sequence = Common.DEFAULT_MTS_BASE_SEQUENCE_DESC;
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
     public void validate() {

@@ -10,7 +10,7 @@ import lombok.Data;
 @Data
 public class MarketIndexQuoteRequest extends BaseAfterLoginRequest {
     private String indexCode;
-    private String baseTime = Common.DEFAULT_MTS_BASE_TIME;
+    private String baseTime = Common.DEFAULT_MTS_BASE_TIME_DESC;
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
     public void validate() {
@@ -19,4 +19,5 @@ public class MarketIndexQuoteRequest extends BaseAfterLoginRequest {
                 .add(new NumberValidator("fetchCount", this.getFetchCount()).min(0).eq())
                 .check();
     }
+
 }
