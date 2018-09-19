@@ -1,5 +1,6 @@
 package com.techx.tradex.common.model.kafka.request.market;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.techx.tradex.common.constants.Common;
 import com.techx.tradex.common.constants.PeriodType;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
@@ -12,6 +13,7 @@ import lombok.Data;
 import java.util.Date;
 
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class MarketStockPeriodRequest extends BaseAfterLoginRequest {
     private String stockCode;
     private PeriodType periodType;
