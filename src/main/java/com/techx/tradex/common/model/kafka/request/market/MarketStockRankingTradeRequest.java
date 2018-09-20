@@ -5,6 +5,7 @@ import com.techx.tradex.common.constants.Common;
 import com.techx.tradex.common.constants.MarketTypeEnum;
 import com.techx.tradex.common.constants.StockRankingSortTypeEnum;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
+import com.techx.tradex.common.utils.ConvertUtils;
 import com.techx.tradex.common.utils.validator.CombineValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
@@ -40,6 +41,7 @@ public class MarketStockRankingTradeRequest extends BaseAfterLoginRequest {
     }
 
     public String getSortType() {
+        sortType = ConvertUtils.removeAllSpaceAndTab(sortType);
         if (sortType.equalsIgnoreCase(StockRankingSortTypeEnum.TRADING_VOLUME.getField())) {
             sortType = StockRankingSortTypeEnum.TRADING_VOLUME.getField();
         } else if (sortType.equalsIgnoreCase(StockRankingSortTypeEnum.TURNOVER_RATE.getField())) {
