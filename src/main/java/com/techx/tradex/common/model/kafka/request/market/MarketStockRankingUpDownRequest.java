@@ -17,8 +17,8 @@ public class MarketStockRankingUpDownRequest extends BaseAfterLoginRequest {
 
     private String marketType;
     private String upDownType;
-    private String fromDate;
-    private String toDate;
+    private String fromDate = Common.DEFAULT_MTS_BASE_DATE;
+    private String toDate = Common.DEFAULT_MTS_BASE_DATE;
     private Integer offSet = Common.DEFAULT_MTS_OFFSET;
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
