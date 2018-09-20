@@ -1,5 +1,5 @@
 package com.techx.tradex.common.constants;
 
-public enum StockRankingUpDown {
+public enum StockRankingUpDownEnum {
     UP, DOWN;
 }

@@ -2,7 +2,6 @@ package com.techx.tradex.common.model.kafka.request.market;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.techx.tradex.common.constants.Common;
-import com.techx.tradex.common.constants.PeriodType;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.DefaultUtils;
 import com.techx.tradex.common.utils.validator.CombineValidator;
@@ -17,7 +16,7 @@ import java.util.Date;
 public class MarketIndexPeriodRequest extends BaseAfterLoginRequest {
 
     private String indexCode;
-    private PeriodType periodType;
+    private String periodType;
     private String baseDate = Common.DEFAULT_MTS_BASE_DATE;
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
