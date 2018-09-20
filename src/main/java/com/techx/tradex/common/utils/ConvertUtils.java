@@ -8,10 +8,7 @@ import java.net.URLDecoder;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 
 public class ConvertUtils {
     public static SimpleDateFormat dateFormat() {
@@ -132,5 +129,9 @@ public class ConvertUtils {
 
     public static String removeColonFromTime(String time) {
         return time.replace(":", "");
+    }
+
+    public static List<String> splitByComma(String input) {
+        return Arrays.asList(input.split("\\s*,\\s*"));
     }
 }
