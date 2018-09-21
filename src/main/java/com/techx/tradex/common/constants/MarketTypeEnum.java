@@ -2,7 +2,7 @@ package com.techx.tradex.common.constants;
 
 public enum MarketTypeEnum {
 
-    HOSE("01", "HOSE"), UPCOM("31", "UPCOM"), HNX("11", "HNX"), ETF("04", "ETF"), FUND("03", "FUND");
+    HOSE("01", "HOSE"), UPCOM("31", "UPCOM"), HNX("11", "HNX"), ETF_HOSE("04", "ETF"), FUND_HOSE("03", "FUND");
 
     private String exchange;
     private String description;
@@ -22,11 +22,11 @@ public enum MarketTypeEnum {
         if (exchange.equalsIgnoreCase(HNX.exchange)) {
             return HNX;
         }
-        if (exchange.equalsIgnoreCase(ETF.exchange)) {
-            return ETF;
+        if (exchange.equalsIgnoreCase(ETF_HOSE.exchange)) {
+            return ETF_HOSE;
         }
-        if (exchange.equalsIgnoreCase(FUND.exchange)) {
-            return FUND;
+        if (exchange.equalsIgnoreCase(FUND_HOSE.exchange)) {
+            return FUND_HOSE;
         }
         return null;
     }
