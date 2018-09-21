@@ -18,4 +18,9 @@ public class MarketStockRankingUpDownResponse {
     public void setUpDownRate(double upDownRate) {
         this.upDownRate = Precision.round(upDownRate, 2);
     }
+
+    public double getUpDownRate() {
+        return Precision.round(upDownRate, 2);
+    }
+
 }
