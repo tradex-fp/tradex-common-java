@@ -1,6 +1,7 @@
 package com.techx.tradex.common.model.kafka.response.market;
 
 import lombok.Data;
+import org.apache.commons.math3.util.Precision;
 
 @Data
 public class MarketStockRankingUpDownResponse {
@@ -14,4 +15,7 @@ public class MarketStockRankingUpDownResponse {
     private int startPrice;
     private int endPrice;
 
+    public void setUpDownRate(double upDownRate) {
+        this.upDownRate = Precision.round(upDownRate, 2);
+    }
 }
