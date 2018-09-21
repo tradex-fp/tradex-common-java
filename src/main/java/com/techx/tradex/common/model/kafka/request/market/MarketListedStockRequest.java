@@ -6,6 +6,7 @@ import com.techx.tradex.common.constants.MarketTypeEnum;
 import com.techx.tradex.common.constants.StockSecuritiesTypeEnum;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -24,11 +25,14 @@ public class MarketListedStockRequest extends BaseAfterLoginRequest {
     }
 
     public String getMarketType() {
-        if (marketType.equalsIgnoreCase(MarketTypeEnum.HNX.getDescription())) {
+        if (marketType == null) {
+            return "";
+        }
+        if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.HNX.getDescription())) {
             marketType = MarketTypeEnum.HNX.getDescription();
-        } else if (marketType.equalsIgnoreCase(MarketTypeEnum.HOSE.getDescription())) {
+        } else if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.HOSE.getDescription())) {
             marketType = MarketTypeEnum.HOSE.getDescription();
-        } else if (marketType.equalsIgnoreCase(MarketTypeEnum.UPCOM.getDescription())) {
+        } else if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.UPCOM.getDescription())) {
             marketType = MarketTypeEnum.UPCOM.getDescription();
         } else {
             marketType = "";
@@ -37,11 +41,14 @@ public class MarketListedStockRequest extends BaseAfterLoginRequest {
     }
 
     public String getSecuritiesType() {
+        if (securitiesType == null) {
+            return "";
+        }
         if (securitiesType.equalsIgnoreCase(StockSecuritiesTypeEnum.ETF.name())) {
             securitiesType = StockSecuritiesTypeEnum.ETF.getValue();
         } else if (securitiesType.equalsIgnoreCase(StockSecuritiesTypeEnum.STOCK.name())) {
             securitiesType = StockSecuritiesTypeEnum.STOCK.getValue();
-        } else if (securitiesType.equalsIgnoreCase(StockSecuritiesTypeEnum.FUNDS.name())) {
+        } else if (securitiesType.equalsIgnoreCase(StockSecuritiesTypeEnum.FUNDS.name()) || securitiesType.equalsIgnoreCase("FUND")) {
             securitiesType = StockSecuritiesTypeEnum.FUNDS.getValue();
         } else {
             securitiesType = "";

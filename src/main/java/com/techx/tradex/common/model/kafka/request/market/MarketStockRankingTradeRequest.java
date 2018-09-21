@@ -10,6 +10,7 @@ import com.techx.tradex.common.utils.validator.CombineValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -28,11 +29,14 @@ public class MarketStockRankingTradeRequest extends BaseAfterLoginRequest {
     }
 
     public String getMarketType() {
-        if (marketType.equalsIgnoreCase(MarketTypeEnum.HNX.getDescription())) {
+        if (marketType == null) {
+            return "";
+        }
+        if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.HNX.getDescription())) {
             marketType = MarketTypeEnum.HNX.getDescription();
-        } else if (marketType.equalsIgnoreCase(MarketTypeEnum.HOSE.getDescription())) {
+        } else if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.HOSE.getDescription())) {
             marketType = MarketTypeEnum.HOSE.getDescription();
-        } else if (marketType.equalsIgnoreCase(MarketTypeEnum.UPCOM.getDescription())) {
+        } else if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.UPCOM.getDescription())) {
             marketType = MarketTypeEnum.UPCOM.getDescription();
         } else {
             marketType = "";
