@@ -16,7 +16,7 @@ import java.util.Date;
 public class MarketStockForeignerRequest extends BaseAfterLoginRequest {
 
     private String stockCode;
-    private String baseDate = Common.DEFAULT_MTS_BASE_DATE;
+    private String baseDate = Common.DEFAULT_MTS_BASE_DATE();
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
     public void validate() {
