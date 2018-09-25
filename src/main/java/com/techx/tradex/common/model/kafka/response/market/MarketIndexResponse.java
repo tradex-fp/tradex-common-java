@@ -1,5 +1,6 @@
 package com.techx.tradex.common.model.kafka.response.market;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 @Data
@@ -8,7 +9,8 @@ public class MarketIndexResponse {
     private String market;
     private String indexName;
     private String indexNameEn;
-    private boolean isHighLight;
+    @JsonProperty("isHighlight")
+    private boolean isHighlight;
 
 }
 
