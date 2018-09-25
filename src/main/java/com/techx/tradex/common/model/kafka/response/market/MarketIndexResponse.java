@@ -8,6 +8,7 @@ public class MarketIndexResponse {
     private String market;
     private String indexName;
     private String indexNameEn;
+    private boolean isHighLight;
 
 }
 
