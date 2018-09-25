@@ -15,6 +15,10 @@ public class DefaultUtils {
         return new SimpleDateFormat("yyyyMMdd");
     }
 
+    public static final SimpleDateFormat TIME_DATE_FORMAT() {
+        return new SimpleDateFormat("yyyyMMddhhmmss");
+    }
+
     public static final SimpleDateFormat ES_DATE_FORMAT() {
         return new SimpleDateFormat("yyyy-MM-dd'T'hh:mm:ssZ");
     }
