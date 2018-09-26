@@ -13,7 +13,7 @@ public class MarketStockQuoteMinuteRequest {
 
     private String stockCode;
     private int minuteUnit;
-    private String baseTime = Common.DEFAULT_MTS_BASE_TIME();
+    private String baseTime = Common.DEFAULT_MTS_BASE_TIME_WITH_DATE();
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
     public void validate() {
