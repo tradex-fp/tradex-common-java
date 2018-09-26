@@ -1,6 +1,7 @@
 package com.techx.tradex.common.model.kafka.response.market;
 
 import lombok.Data;
+import org.apache.commons.math3.util.Precision;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,6 +55,14 @@ public class MarketStockInfoResponse {
         private int offerVolume;
         private int bidVolumeChange;
         private int offerVolumeChange;
+    }
+
+    public void setRate(double rate) {
+        this.rate = Precision.round(rate, 2);
+    }
+
+    public void setTurnoverRate(double turnoverRate) {
+        this.turnoverRate = Precision.round(turnoverRate, 2);
     }
 
 }
