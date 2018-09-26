@@ -7,11 +7,12 @@ public class MarketStockQuoteMinuteResponse {
 
     private String code;
     private String time;
+    private String actualTime;
     private int last;
     private int open;
     private int high;
     private int low;
     private int tradingVolume;
     private int tradingValue;
-    private int lastValue;
+    private long lastValue;
 }
