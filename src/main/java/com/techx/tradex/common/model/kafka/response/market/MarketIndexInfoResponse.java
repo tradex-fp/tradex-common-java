@@ -46,4 +46,33 @@ public class MarketIndexInfoResponse {
             this.rate = Precision.round(rate, 2);
         }
     }
+
+    public void setOpen(double open) {
+        this.open = Precision.round(open, 2);
+    }
+
+    public void setHigh(double high) {
+        this.high = Precision.round(high, 2);
+    }
+
+    public void setLow(double low) {
+        this.low = Precision.round(low, 2);
+    }
+
+    public void setLast(double last) {
+        this.last = Precision.round(last, 2);
+    }
+
+    public void setChange(double change) {
+        this.change = Precision.round(change, 2);
+    }
+
+    public void setRate(double rate) {
+        this.rate = Precision.round(rate, 2);
+    }
+
+    public void setPtVolume(double ptVolume) {
+        this.ptVolume = Precision.round(ptVolume, 2);
+    }
+
 }

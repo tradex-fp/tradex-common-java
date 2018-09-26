@@ -1,6 +1,7 @@
 package com.techx.tradex.common.model.kafka.response.market;
 
 import lombok.Data;
+import org.apache.commons.math3.util.Precision;
 
 @Data
 public class MarketStockInfoListResponse {
@@ -14,6 +15,10 @@ public class MarketStockInfoListResponse {
     private int tradingVolume;
     private int tradingValue;
     private String ceilingFloorEqual;
+
+    public void setRate(double rate) {
+        this.rate = Precision.round(rate, 2);
+    }
 
 }
 
