@@ -22,7 +22,7 @@ public class Common {
         return new SimpleDateFormat("yyyyMMdd").format(Calendar.getInstance().getTime());
     }
 
-    public static final String DEFAULT_MTS_BASE_TIME() {
+    public static final String DEFAULT_MTS_BASE_TIME_WITH_DATE() {
         return new SimpleDateFormat("yyyyMMddkkmmss").format(TimeUtils.getEndOfDate(new Date()));
     }
 
