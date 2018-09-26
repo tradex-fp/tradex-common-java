@@ -1,7 +1,10 @@
 package com.techx.tradex.common.constants;
 
+import com.techx.tradex.common.utils.TimeUtils;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 
 public class Common {
     public static final String SUB_NUMBER_DEFAULT = "00";
@@ -17,6 +20,10 @@ public class Common {
 
     public static final String DEFAULT_MTS_BASE_DATE() {
         return new SimpleDateFormat("yyyyMMdd").format(Calendar.getInstance().getTime());
+    }
+
+    public static final String DEFAULT_MTS_BASE_TIME() {
+        return new SimpleDateFormat("yyyyMMddkkmmss").format(TimeUtils.getEndOfDate(new Date()));
     }
 
 }
