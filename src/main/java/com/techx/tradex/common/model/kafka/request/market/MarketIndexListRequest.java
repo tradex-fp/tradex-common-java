@@ -11,7 +11,7 @@ public class MarketIndexListRequest extends BaseAfterLoginRequest {
     private String indexList;
 
     public void validate() {
-        new StringValidator("stockList", this.getIndexList()).empty().check();
+        new StringValidator("indexList", this.getIndexList()).empty().check();
     }
 
 }
