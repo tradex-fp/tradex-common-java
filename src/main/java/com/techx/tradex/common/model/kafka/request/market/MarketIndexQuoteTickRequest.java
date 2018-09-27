@@ -13,7 +13,7 @@ public class MarketIndexQuoteTickRequest {
 
     private String indexCode;
     private int tickUnit;
-    private Integer sequence = Common.DEFAULT_MTS_BASE_SEQUENCE;
+    private Integer sequence = Common.DEFAULT_MTS_BASE_SEQUENCE_DESC;
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
     public void validate() {
