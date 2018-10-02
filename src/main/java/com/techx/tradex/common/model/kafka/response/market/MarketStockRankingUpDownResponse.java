@@ -7,7 +7,11 @@ import org.apache.commons.math3.util.Precision;
 public class MarketStockRankingUpDownResponse {
     private String code;
     private int last;
+    protected int open;
+    protected int high;
+    protected int low;
     private int change;
+    private String ceilingFloorEqual;
     private double rate;
     private int tradingVolume;
     private int upDownChange;
