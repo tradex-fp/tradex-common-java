@@ -2,6 +2,7 @@ package com.techx.tradex.common.utils;
 
 
 import com.techx.tradex.common.exceptions.InvalidFormatException;
+import org.apache.commons.lang3.StringUtils;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -120,18 +121,30 @@ public class ConvertUtils {
     }
 
     public static String removeAllSpaceAndTab(String input) {
+        if (StringUtils.isBlank(input)) {
+            return "";
+        }
         return input.replaceAll("\\s", "");
     }
 
     public static String addColonToTime(String time) {
+        if (StringUtils.isBlank(time)) {
+            return "";
+        }
         return time.replaceAll("..(?!$)", "$0:");
     }
 
     public static String removeColonFromTime(String time) {
+        if (StringUtils.isBlank(time)) {
+            return "";
+        }
         return time.replace(":", "");
     }
 
     public static List<String> splitByComma(String input) {
+        if (StringUtils.isBlank(input)) {
+            new ArrayList<>();
+        }
         return Arrays.asList(input.split("\\s*,\\s*"));
     }
 }
