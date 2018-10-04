@@ -47,6 +47,9 @@ public class MarketStockInfoResponse {
     private Integer totalBidCount;
     private String rights;
 
+    private double highPrice52Weeks;
+    private double lowPrice52Weeks;
+
     @Data
     public static class PriceItem {
         private int bidPrice;
