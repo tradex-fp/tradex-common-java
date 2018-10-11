@@ -7,10 +7,10 @@ import com.techx.tradex.common.constants.StockRankingUpDownEnum;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.DefaultUtils;
 import com.techx.tradex.common.utils.validator.CombineValidator;
+import com.techx.tradex.common.utils.validator.EnumValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
-import org.apache.commons.lang3.StringUtils;
 
 import java.util.Date;
 
@@ -27,7 +27,8 @@ public class MarketStockRankingUpDownRequest extends BaseAfterLoginRequest {
 
     public void validate() {
         new CombineValidator()
-                .add(new StringValidator("upDownType", this.getUpDownType()).empty())
+                .add(new EnumValidator<>("upDownType", this.upDownType, StockRankingUpDownEnum.class).validate())
+                .add(new EnumValidator<>("marketType", this.marketType, MarketTypeEnum.class).validate())
                 .add(new StringValidator("fromDate", this.getFromDate())
                         .empty(new Date()).format(DefaultUtils.DATE_FORMAT_VALIDATOR)).
                 add(new StringValidator("toDate", this.getToDate())
@@ -37,28 +38,12 @@ public class MarketStockRankingUpDownRequest extends BaseAfterLoginRequest {
                 .check();
     }
 
-    public String getMarketType() {
-        if (marketType == null) {
-            return "";
-        }
-        if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.HNX.getDescription())) {
-            marketType = MarketTypeEnum.HNX.getDescription();
-        } else if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.HOSE.getDescription())) {
-            marketType = MarketTypeEnum.HOSE.getDescription();
-        } else if (StringUtils.equalsIgnoreCase(marketType, MarketTypeEnum.UPCOM.getDescription())) {
-            marketType = MarketTypeEnum.UPCOM.getDescription();
-        } else {
-            marketType = "";
-        }
-        return marketType;
+    public MarketTypeEnum getMarketTypeEnum() {
+        return MarketTypeEnum.valueOf(this.marketType);
     }
 
-    public String getUpDownType() {
-        if (upDownType.equalsIgnoreCase(StockRankingUpDownEnum.UP.name())) {
-            upDownType = StockRankingUpDownEnum.UP.name();
-        } else {
-            upDownType = StockRankingUpDownEnum.DOWN.name();
-        }
-        return upDownType;
+    public StockRankingUpDownEnum getUpDownEnum() {
+        return StockRankingUpDownEnum.valueOf(this.upDownType);
     }
+
 }
