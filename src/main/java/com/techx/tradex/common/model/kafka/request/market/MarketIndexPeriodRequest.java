@@ -6,6 +6,7 @@ import com.techx.tradex.common.constants.PeriodType;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.DefaultUtils;
 import com.techx.tradex.common.utils.validator.CombineValidator;
+import com.techx.tradex.common.utils.validator.EnumValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
@@ -17,7 +18,7 @@ import java.util.Date;
 public class MarketIndexPeriodRequest extends BaseAfterLoginRequest {
 
     private String indexCode;
-    private PeriodType periodType;
+    private String periodType;
     private String baseDate = Common.DEFAULT_MTS_BASE_DATE();
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
@@ -27,6 +28,7 @@ public class MarketIndexPeriodRequest extends BaseAfterLoginRequest {
                 .add(new StringValidator("baseDate", this.getBaseDate())
                         .empty(new Date()).format(DefaultUtils.DATE_FORMAT_VALIDATOR))
                 .add(new NumberValidator("fetchCount", this.getFetchCount()).min(0).eq())
+                .add(new EnumValidator<>("periodType", this.periodType, PeriodType.class).validate())
                 .check();
     }
 }

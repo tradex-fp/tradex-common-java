@@ -2,9 +2,11 @@ package com.techx.tradex.common.model.kafka.request.market;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.techx.tradex.common.constants.Common;
+import com.techx.tradex.common.constants.PeriodType;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import com.techx.tradex.common.utils.DefaultUtils;
 import com.techx.tradex.common.utils.validator.CombineValidator;
+import com.techx.tradex.common.utils.validator.EnumValidator;
 import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
@@ -26,6 +28,8 @@ public class MarketStockPeriodRequest extends BaseAfterLoginRequest {
                 .add(new StringValidator("baseDate", this.getBaseDate())
                         .empty(new Date()).format(DefaultUtils.DATE_FORMAT_VALIDATOR))
                 .add(new NumberValidator("fetchCount", this.getFetchCount()).min(0).eq())
+                .add(new EnumValidator<>("periodType", this.periodType, PeriodType.class).validate())
+
                 .check();
     }
 }
