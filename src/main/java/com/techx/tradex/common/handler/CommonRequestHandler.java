@@ -26,7 +26,7 @@ public class CommonRequestHandler extends KafkaSendOutHandler {
             LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut
             , LambdaExceptionUtil.Function_WithExceptions<Message, Observable, Exception> process
             , String commonSendOut
-        ) {
+    ) {
         this.sendOut = sendOut;
         this.processWithException = process;
         this.commonSendOut = commonSendOut;
@@ -62,7 +62,7 @@ public class CommonRequestHandler extends KafkaSendOutHandler {
                 );
             } catch (Exception e) {
                 log.error("exception while processing message", e);
-                this.response(message, new Response<>(getErrorMessage(e)));
+                this.response(message, getErrorMessage(e));
             }
         } catch (Exception e) {
             try {
