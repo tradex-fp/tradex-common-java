@@ -47,8 +47,8 @@ public class MarketStockRankingUpDownRequest extends BaseAfterLoginRequest {
     public List<MarketTypeEnum> getListMarketTypeEnum() {
         List<MarketTypeEnum> result = new ArrayList<>();
         if (this.marketType.equalsIgnoreCase(MarketTypeEnum.ALL.name())) {
-            result.add(MarketTypeEnum.HOSE);
             result.add(MarketTypeEnum.UPCOM);
+            result.add(MarketTypeEnum.HOSE);
             result.add(MarketTypeEnum.HNX);
         } else {
             result.add(MarketTypeEnum.valueOf(this.marketType));
