@@ -2,7 +2,7 @@ package com.techx.tradex.common.constants;
 
 public enum ErrorCodeEnums {
     INTERNAL_SERVER_ERROR,
-    INVALID_PARAMETER_ERROR,
+    INVALID_PARAMETER,
     TARGET_NOT_FOUND,
     URI_NOT_FOUND,
     INVALID_ACCOUNT,
