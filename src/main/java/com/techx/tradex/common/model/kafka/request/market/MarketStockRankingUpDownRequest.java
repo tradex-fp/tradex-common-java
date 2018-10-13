@@ -12,7 +12,9 @@ import com.techx.tradex.common.utils.validator.NumberValidator;
 import com.techx.tradex.common.utils.validator.StringValidator;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -40,6 +42,18 @@ public class MarketStockRankingUpDownRequest extends BaseAfterLoginRequest {
 
     public MarketTypeEnum getMarketTypeEnum() {
         return MarketTypeEnum.valueOf(this.marketType);
+    }
+
+    public List<MarketTypeEnum> getListMarketTypeEnum() {
+        List<MarketTypeEnum> result = new ArrayList<>();
+        if (this.marketType.equalsIgnoreCase(MarketTypeEnum.ALL.name())) {
+            result.add(MarketTypeEnum.HOSE);
+            result.add(MarketTypeEnum.UPCOM);
+            result.add(MarketTypeEnum.HNX);
+        } else {
+            result.add(MarketTypeEnum.valueOf(this.marketType));
+        }
+        return result;
     }
 
     public StockRankingUpDownEnum getUpDownEnum() {

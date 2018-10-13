@@ -1,6 +1,8 @@
 package com.techx.tradex.common.utils;
 
 
+import org.apache.commons.lang3.time.DateUtils;
+
 import java.sql.Timestamp;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -106,6 +108,10 @@ public class TimeUtils {
 
     public static boolean sameDay(Timestamp t1, Timestamp t2) {
         return getStartOfDate(new Date(t1.getTime())).getTime() == getStartOfDate(new Date(t2.getTime())).getTime();
+    }
+
+    public static int compareDateOnly(Date date1, Date date2) {
+        return DateUtils.truncatedCompareTo(date1, date2, Calendar.DATE);
     }
 
     public static Date getCurrentDateFromTime(String time) {
