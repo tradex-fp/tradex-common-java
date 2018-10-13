@@ -10,7 +10,7 @@ import java.util.List;
 public class Status implements DefaultPartitionBody {
     private String code;
     private List<String> messageParams;
-    private List<Error> errors = new ArrayList<>();
+    private List<Error> params = new ArrayList<>();
 
     public Status(String code, List<String> messageParams) {
         this.code = code;
@@ -18,7 +18,7 @@ public class Status implements DefaultPartitionBody {
     }
 
     public Status add(Error error) {
-        this.errors.add(error);
+        this.params.add(error);
         return this;
     }
 }
