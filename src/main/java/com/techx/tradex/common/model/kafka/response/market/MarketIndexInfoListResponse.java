@@ -18,6 +18,9 @@ public class MarketIndexInfoListResponse {
     private int tradingValue;
     @JsonIgnore
     private int highlightNumber;
+    private String market;
+    private String indexName;
+    private String indexNameEn;
     public boolean isHighlight;
 
     @JsonProperty("isHighlight")
