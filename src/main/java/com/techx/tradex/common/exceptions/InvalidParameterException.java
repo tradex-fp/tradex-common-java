@@ -6,6 +6,6 @@ import lombok.Data;
 @Data
 public class InvalidParameterException extends SubErrorsException {
     public InvalidParameterException() {
-        super(ErrorCodeEnums.INVALID_PARAMETER_ERROR.name());
+        super(ErrorCodeEnums.INVALID_PARAMETER.name());
     }
 }
