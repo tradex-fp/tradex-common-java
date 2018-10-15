@@ -32,6 +32,10 @@ public class ConvertUtils {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     }
 
+    public static SimpleDateFormat dateTimeFormatNumberOnly() {
+        return new SimpleDateFormat("yyyyMMddHHmmss");
+    }
+
     public static Date toBaseDate(String date) {
         try {
             if (date == null) return null;
@@ -78,9 +82,9 @@ public class ConvertUtils {
         return dateOnlyFormatDisplay().format(date);
     }
 
-    public static String fromDateTime(Date date) {
+    public static String fromDateTimeToNumber(Date date) {
         if (date == null) return null;
-        return dataDateTimeFormat().format(date);
+        return dateTimeFormatNumberOnly().format(date);
     }
 
     public static Timestamp addDay(Timestamp timestamp, long days) {
