@@ -1,6 +1,7 @@
 package com.techx.tradex.common.model.kafka.response.market;
 
 import lombok.Data;
+import org.apache.commons.math3.util.Precision;
 
 @Data
 public class MarketStockRankingTradeResponse {
@@ -12,4 +13,7 @@ public class MarketStockRankingTradeResponse {
     private int tradingValue;
     private double turnoverRate;
 
+    public void setTurnoverRate(double turnoverRate) {
+        this.turnoverRate = Precision.round(turnoverRate, 2);
+    }
 }

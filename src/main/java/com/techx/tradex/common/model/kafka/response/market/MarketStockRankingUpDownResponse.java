@@ -19,12 +19,12 @@ public class MarketStockRankingUpDownResponse {
     private int startPrice;
     private int endPrice;
 
-    public void setUpDownRate(double upDownRate) {
-        this.upDownRate = Precision.round(upDownRate, 2);
+    public void setRate(double rate) {
+        this.rate = Precision.round(rate, 2);
     }
 
-    public double getUpDownRate() {
-        return Precision.round(upDownRate, 2);
+    public void setUpDownRate(double upDownRate) {
+        this.upDownRate = Precision.round(upDownRate, 2);
     }
 
 }

@@ -60,6 +60,50 @@ public class MarketStockInfoResponse {
         private int offerVolumeChange;
     }
 
+    public void setLast(double last) {
+        this.last = Precision.round(last, 2);
+    }
+
+    public void setOpen(double open) {
+        this.open = Precision.round(open, 2);
+    }
+
+    public void setHigh(double high) {
+        this.high = Precision.round(high, 2);
+    }
+
+    public void setLow(double low) {
+        this.low = Precision.round(low, 2);
+    }
+
+    public void setChange(double change) {
+        this.change = Precision.round(change, 2);
+    }
+
+    public void setTradingValue(double tradingValue) {
+        this.tradingValue = Precision.round(tradingValue, 2);
+    }
+
+    public void setNormalValue(double normalValue) {
+        this.normalValue = Precision.round(normalValue, 2);
+    }
+
+    public void setPtValue(double ptValue) {
+        this.ptValue = Precision.round(ptValue, 2);
+    }
+
+    public void setParValue(double parValue) {
+        this.parValue = Precision.round(parValue, 2);
+    }
+
+    public void setHighPrice52Weeks(double highPrice52Weeks) {
+        this.highPrice52Weeks = Precision.round(highPrice52Weeks, 2);
+    }
+
+    public void setLowPrice52Weeks(double lowPrice52Weeks) {
+        this.lowPrice52Weeks = Precision.round(lowPrice52Weeks, 2);
+    }
+
     public void setRate(double rate) {
         this.rate = Precision.round(rate, 2);
     }
