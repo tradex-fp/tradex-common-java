@@ -5,6 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import org.apache.commons.math3.util.Precision;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 public class MarketIndexInfoListResponse {
     private String code;
@@ -23,6 +26,16 @@ public class MarketIndexInfoListResponse {
     private String indexName;
     private String indexNameEn;
     public boolean isHighlight;
+
+    private Integer priorVolume;
+    private double ptVolume;
+    private Integer upCount;
+    private Integer ceilingCount;
+    private Integer downCount;
+    private Integer floorCount;
+    private Integer unchangedCount;
+    private String date;
+    private List<MarketIndexInfoResponse.Session> sessions = new ArrayList<>();
 
     @JsonProperty("isHighlight")
     public boolean isHighlight() {
