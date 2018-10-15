@@ -65,5 +65,9 @@ public class MarketIndexInfoListResponse {
     public void setRate(double rate) {
         this.rate = Precision.round(rate, 2);
     }
+
+    public void setPtVolume(double ptVolume) {
+        this.ptVolume = Precision.round(ptVolume, 2);
+    }
 }
 
