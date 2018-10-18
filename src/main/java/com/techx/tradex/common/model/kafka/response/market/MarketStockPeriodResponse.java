@@ -11,10 +11,10 @@ public class MarketStockPeriodResponse {
     private double low;
     private double change;
     private double rate;
-    private Integer tradingVolume;
+    private long tradingVolume;
     private double tradingValue;
     private String date;
-    private Integer dayCount;
+    private long dayCount;
     private int holdVolume;
     private double holdRatio;
     private double buyAbleRatio;
