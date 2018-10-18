@@ -19,8 +19,8 @@ public class MarketStockInfoListResponse {
     private double tradingValue;
     private String ceilingFloorEqual;
 
-    private String companyName;
-    private String companyNameEn;
+    //    private String companyName;
+//    private String companyNameEn;
     private String market;
     private String industry;
     private String time;
