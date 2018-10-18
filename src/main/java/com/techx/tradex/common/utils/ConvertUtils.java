@@ -36,7 +36,7 @@ public class ConvertUtils {
         return new SimpleDateFormat("yyyyMMddHHmmss");
     }
 
-    public static Date toBaseDate(String date) {
+    public static Date toEndOfDate(String date) {
         try {
             if (date == null) return null;
             return TimeUtils.getEndOfDate(dateFormat().parse(date));
@@ -45,7 +45,7 @@ public class ConvertUtils {
         }
     }
 
-    public static Date toBaseDateForPeriod(String date) {
+    public static Date toStartOfDate(String date) {
         try {
             if (date == null) return null;
             return TimeUtils.getStartOfDate(dateFormat().parse(date));
