@@ -22,6 +22,12 @@ public class Common {
         return new SimpleDateFormat("yyyyMMdd").format(Calendar.getInstance().getTime());
     }
 
+    public static final String DEFAULT_MTS_BASE_DATE_FOR_PERIOD() {
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.DATE, 1);
+        return new SimpleDateFormat("yyyyMMdd").format(cal.getTime());
+    }
+
     public static final String DEFAULT_MTS_BASE_TIME_WITH_DATE() {
         return new SimpleDateFormat("yyyyMMddkkmmss").format(TimeUtils.getEndOfDate(new Date()));
     }

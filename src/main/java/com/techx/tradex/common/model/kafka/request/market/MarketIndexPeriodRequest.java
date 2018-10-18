@@ -19,7 +19,7 @@ public class MarketIndexPeriodRequest extends BaseAfterLoginRequest {
 
     private String indexCode;
     private String periodType;
-    private String baseDate = Common.DEFAULT_MTS_BASE_DATE();
+    private String baseDate = Common.DEFAULT_MTS_BASE_DATE_FOR_PERIOD();
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
     public void validate() {

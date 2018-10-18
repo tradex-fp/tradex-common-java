@@ -18,7 +18,7 @@ import java.util.Date;
 public class MarketStockPeriodRequest extends BaseAfterLoginRequest {
     private String stockCode;
     private String periodType;
-    private String baseDate = Common.DEFAULT_MTS_BASE_DATE();
+    private String baseDate = Common.DEFAULT_MTS_BASE_DATE_FOR_PERIOD();
     private boolean adjustedPriceType;
     private Integer fetchCount = Common.DEFAULT_MTS_PAGE_SIZE;
 
@@ -29,7 +29,6 @@ public class MarketStockPeriodRequest extends BaseAfterLoginRequest {
                         .empty(new Date()).format(DefaultUtils.DATE_FORMAT_VALIDATOR))
                 .add(new NumberValidator("fetchCount", this.getFetchCount()).min(0).eq())
                 .add(new EnumValidator<>("periodType", this.periodType, PeriodType.class).validate())
-
                 .check();
     }
 }
