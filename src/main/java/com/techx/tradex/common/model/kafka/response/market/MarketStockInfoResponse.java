@@ -16,6 +16,7 @@ public class MarketStockInfoResponse {
     private double rate;
     private Integer tradingVolume;
     private double tradingValue;
+    private String ceilingFloorEqual;
     private String code;
     private String companyName;
     private String companyNameEn;
