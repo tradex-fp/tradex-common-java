@@ -3,6 +3,8 @@ package com.techx.tradex.common.model.kafka.response.market;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
+import java.util.Date;
+
 @Data
 public class MarketIndexQuoteTickResponse {
 
@@ -18,4 +20,6 @@ public class MarketIndexQuoteTickResponse {
 
     @JsonIgnore
     private int mod;
+    @JsonIgnore
+    Date dateTime;
 }
