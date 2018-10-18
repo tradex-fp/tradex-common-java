@@ -45,6 +45,15 @@ public class ConvertUtils {
         }
     }
 
+    public static Date toBaseDateForPeriod(String date) {
+        try {
+            if (date == null) return null;
+            return TimeUtils.getStartOfDate(dateFormat().parse(date));
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
     public static Date toDate(String date, String fieldName) {
         try {
             if (date == null) return null;
