@@ -11,9 +11,9 @@ public class MarketPutThroughAdvertiseResponse {
     private String traderId;
     private String sellBuyType;
     private double price;
-    private int quantity;
-    private int ptVolume;
-    private int ptValue;
+    private long quantity;
+    private long ptVolume;
+    private long ptValue;
     private String contact;
     private boolean isCancel;
 

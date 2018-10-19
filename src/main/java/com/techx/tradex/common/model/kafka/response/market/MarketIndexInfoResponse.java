@@ -14,9 +14,9 @@ public class MarketIndexInfoResponse {
     private double low;
     private double change;
     private double rate;
-    private Integer tradingVolume;
+    private long tradingVolume;
     private double tradingValue;
-    private Integer priorVolume;
+    private long priorVolume;
     private double ptVolume;
     private Integer upCount;
     private Integer ceilingCount;
@@ -31,8 +31,8 @@ public class MarketIndexInfoResponse {
         private double last;
         private double change;
         private double rate;
-        private int tradingVolume;
-        private int tradingValue;
+        private long tradingVolume;
+        private long tradingValue;
 
         public void setLast(double last) {
             this.last = Precision.round(last, 2);

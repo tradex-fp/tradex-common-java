@@ -14,7 +14,7 @@ public class MarketStockInfoResponse {
     private double low;
     private double change;
     private double rate;
-    private Integer tradingVolume;
+    private long tradingVolume;
     private double tradingValue;
     private String ceilingFloorEqual;
     private String code;
@@ -27,25 +27,25 @@ public class MarketStockInfoResponse {
     private int floorPrice;
     private int referencePrice;
     private int averagePrice;
-    private Integer normalVolume;
-    private double normalValue;
-    private Integer ptVolume;
+    private long normalVolume;
+    private long normalValue;
+    private long ptVolume;
     private double ptValue;
-    private Integer priorVolume;
+    private long priorVolume;
     private double turnoverRate;
     private double parValue;
-    private Integer listedQuantity;
-    private Integer foreignerTotalRoom;
-    private Integer foreignerCurrentRoom;
-    private Integer foreignerBidVolume;
-    private Integer foreignerOfferVolume;
+    private long listedQuantity;
+    private long foreignerTotalRoom;
+    private long foreignerCurrentRoom;
+    private long foreignerBidVolume;
+    private long foreignerOfferVolume;
 
     private List<PriceItem> bidOfferList = new ArrayList<>();
 
-    private Integer totalOfferVolume;
-    private Integer totalOfferCount;
-    private Integer totalBidVolume;
-    private Integer totalBidCount;
+    private long totalOfferVolume;
+    private long totalOfferCount;
+    private long totalBidVolume;
+    private long totalBidCount;
     private String rights;
 
     private double highPrice52Weeks;
@@ -83,10 +83,6 @@ public class MarketStockInfoResponse {
 
     public void setTradingValue(double tradingValue) {
         this.tradingValue = Precision.round(tradingValue, 2);
-    }
-
-    public void setNormalValue(double normalValue) {
-        this.normalValue = Precision.round(normalValue, 2);
     }
 
     public void setPtValue(double ptValue) {

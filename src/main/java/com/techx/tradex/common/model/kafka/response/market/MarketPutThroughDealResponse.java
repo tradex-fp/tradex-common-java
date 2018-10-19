@@ -8,9 +8,9 @@ public class MarketPutThroughDealResponse {
     private String time;
     private String confirmNumber;
     private int matchPrice;
-    private int matchVolume;
-    private int ptVolume;
-    private int ptValue;
+    private long matchVolume;
+    private long ptVolume;
+    private long ptValue;
     private boolean isCancel;
 
 }

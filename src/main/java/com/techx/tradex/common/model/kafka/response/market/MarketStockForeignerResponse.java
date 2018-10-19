@@ -12,17 +12,17 @@ public class MarketStockForeignerResponse {
     private int low;
     private int change;
     private double rate;
-    private int tradingVolume;
-    private int tradingValue;
+    private long tradingVolume;
+    private long tradingValue;
     private String date;
-    private int foreignerBidVolume;
-    private int foreignerOfferVolume;
-    private int foreignerTotalRoom;
-    private int foreignerCurrentRoom;
+    private long foreignerBidVolume;
+    private long foreignerOfferVolume;
+    private long foreignerTotalRoom;
+    private long foreignerCurrentRoom;
     private double foreignerBuyAbleRatio;
     private double foreignerHoldRatio;
     private int foreignerChangeVolume;
-    private int foreignerHoldVolume;
+    private long foreignerHoldVolume;
 
     public void setRate(double rate) {
         this.rate = Precision.round(rate, 2);

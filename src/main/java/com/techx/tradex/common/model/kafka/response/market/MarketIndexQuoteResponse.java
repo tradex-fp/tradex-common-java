@@ -11,8 +11,8 @@ public class MarketIndexQuoteResponse {
     private double low;
     private double change;
     private double rate;
-    private int tradingVolume;
-    private int tradingValue;
+    private long tradingVolume;
+    private long tradingValue;
     private String time;
 
     public void setLast(double last) {

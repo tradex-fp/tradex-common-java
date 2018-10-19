@@ -18,8 +18,8 @@ public class MarketIndexInfoListResponse {
     private double last;
     private double change;
     private double rate;
-    private int tradingVolume;
-    private int tradingValue;
+    private long tradingVolume;
+    private long tradingValue;
     @JsonIgnore
     private int highlightNumber;
     private String market;
@@ -27,7 +27,7 @@ public class MarketIndexInfoListResponse {
     private String indexNameEn;
     public boolean isHighlight;
 
-    private Integer priorVolume;
+    private long priorVolume;
     private double ptVolume;
     private Integer upCount;
     private Integer ceilingCount;

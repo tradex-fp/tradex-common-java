@@ -12,12 +12,12 @@ public class MarketIndexPeriodResponse {
     private double low;
     private double change;
     private double rate;
-    private Integer tradingVolume;
+    private long tradingVolume;
     private double tradingValue;
     private String date;
-    private Integer dayCount;
-    private int foreignerBidVolume;
-    private int foreignerOfferVolume;
+    private long dayCount;
+    private long foreignerBidVolume;
+    private long foreignerOfferVolume;
 
     public void changeForeignerBidVolume(int change) {
         this.foreignerBidVolume += change;

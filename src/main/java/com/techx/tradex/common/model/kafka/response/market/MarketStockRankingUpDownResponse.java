@@ -13,7 +13,7 @@ public class MarketStockRankingUpDownResponse {
     private int change;
     private String ceilingFloorEqual;
     private double rate;
-    private int tradingVolume;
+    private long tradingVolume;
     private int upDownChange;
     private double upDownRate;
     private int startPrice;
