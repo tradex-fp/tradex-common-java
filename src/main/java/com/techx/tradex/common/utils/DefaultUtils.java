@@ -15,6 +15,10 @@ public class DefaultUtils {
         return new SimpleDateFormat("yyyyMMdd");
     }
 
+    public static final SimpleDateFormat DATETIME_FORMAT() {
+        return new SimpleDateFormat("yyyyMMddHHmmss");
+    }
+
     public static final SimpleDateFormat TIME_DATE_FORMAT() {
         return new SimpleDateFormat("yyyyMMddkkmmss");
     }
@@ -38,6 +42,13 @@ public class DefaultUtils {
     public static final IValidator<String> DATE_FORMAT_VALIDATOR = i -> {
         try {
             return DATE_FORMAT().parse(i);
+        } catch (ParseException e) {
+            return null;
+        }
+    };
+    public static final IValidator<String> DATETIME_FORMAT_VALIDATOR = i -> {
+        try {
+            return DATETIME_FORMAT().parse(i);
         } catch (ParseException e) {
             return null;
         }
