@@ -22,7 +22,7 @@ public class MarketStockForeignerResponse {
     private double foreignerBuyAbleRatio;
     private double foreignerHoldRatio;
     private int foreignerChangeVolume;
-    private int foreignerHoldVolume;
+    private long foreignerHoldVolume;
 
     public void setRate(double rate) {
         this.rate = Precision.round(rate, 2);

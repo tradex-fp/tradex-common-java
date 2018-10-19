@@ -12,8 +12,8 @@ public class MarketStockQuoteResponse {
     private int low;
     private int change;
     private double rate;
-    private int tradingVolume;
-    private int matchingVolume;
+    private long tradingVolume;
+    private long matchingVolume;
     private String matchedBy;
     private String ceilingFloorEqual;
     private int sequence;

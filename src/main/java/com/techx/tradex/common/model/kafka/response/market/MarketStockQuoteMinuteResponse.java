@@ -14,7 +14,7 @@ public class MarketStockQuoteMinuteResponse {
     private int open;
     private int high;
     private int low;
-    private int tradingVolume;
-    private int tradingValue;
+    private long tradingVolume;
+    private long tradingValue;
     private long lastValue;
 }

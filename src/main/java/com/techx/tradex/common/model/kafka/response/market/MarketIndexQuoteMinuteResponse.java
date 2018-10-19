@@ -13,7 +13,7 @@ public class MarketIndexQuoteMinuteResponse {
     private int open;
     private int high;
     private int low;
-    private int tradingVolume;
-    private int tradingValue;
+    private long tradingVolume;
+    private long tradingValue;
     private int lastValue;
 }

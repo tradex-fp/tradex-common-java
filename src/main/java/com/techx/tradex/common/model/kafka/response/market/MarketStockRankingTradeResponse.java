@@ -9,8 +9,8 @@ public class MarketStockRankingTradeResponse {
     private int last;
     private int change;
     private double rate;
-    private int tradingVolume;
-    private int tradingValue;
+    private long tradingVolume;
+    private long tradingValue;
     private double turnoverRate;
 
     public void setTurnoverRate(double turnoverRate) {
