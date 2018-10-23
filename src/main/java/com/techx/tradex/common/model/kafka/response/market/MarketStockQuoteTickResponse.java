@@ -14,8 +14,9 @@ public class MarketStockQuoteTickResponse {
     private int open;
     private int high;
     private int low;
-    private int tradingVolume;
-    private int tradingValue;
+    private long tradingVolume;
+    private long tradingValue;
+    private long periodTradingVolume;
     private int lastValue;
     @JsonIgnore
     private int mod;
