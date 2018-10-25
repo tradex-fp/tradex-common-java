@@ -21,4 +21,8 @@ public class MarketIndexQuoteMinuteResponse {
     private long tradingValue;
     private int lastValue;
     private long periodTradingVolume;
+
+    public void setPeriodTradingVolume(long periodTradingVolume) {
+        this.periodTradingVolume = Math.abs(periodTradingVolume);
+    }
 }

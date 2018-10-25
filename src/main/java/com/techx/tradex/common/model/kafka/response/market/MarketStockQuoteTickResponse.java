@@ -22,4 +22,8 @@ public class MarketStockQuoteTickResponse {
     private int mod;
     @JsonIgnore
     private Date dateTime;
+
+    public void setPeriodTradingVolume(long periodTradingVolume) {
+        this.periodTradingVolume = Math.abs(periodTradingVolume);
+    }
 }
