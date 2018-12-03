@@ -1,13 +1,13 @@
 package com.techx.tradex.common.constants;
 
-public enum FutureTypeEnum {
+public enum FuturesTypeEnum {
 
     HNX("15", "HNX");
 
     private String exchange;
     private String description;
 
-    FutureTypeEnum(String exchange, String description) {
+    FuturesTypeEnum(String exchange, String description) {
         this.exchange = exchange;
         this.description = description;
     }
