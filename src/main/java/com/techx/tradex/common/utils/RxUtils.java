@@ -3,6 +3,8 @@ package com.techx.tradex.common.utils;
 import com.techx.tradex.common.exceptions.GeneralException;
 import rx.Observable;
 import rx.Observer;
+import rx.functions.Action0;
+import rx.functions.Action1;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -123,6 +125,36 @@ public class RxUtils {
                 t -> to.onNext(transform.apply(t)),
                 to::onError,
                 to::onCompleted
+        );
+    }
+
+    public static <T> void safeSubscribe(Observable<T> observable, Action1<T> onNext, Action1<Throwable> onError) {
+        observable.subscribe(
+            t -> {
+                try {
+                    onNext.call(t);
+                } catch (Exception e) {
+                    onError.call(e);
+                }
+            },
+            onError
+        );
+    }
+
+    public static <T> void safeSubscribe(Observable<T> observable, Action1<T> onNext, Action1<Throwable> onError, Action0 onComplete) {
+        observable.subscribe(
+            t -> {
+                try {
+                    onNext.call(t);
+                } catch (Exception e) {
+                    onError.call(e);
+                }
+            },
+            err -> {
+                onError.call(err);
+                onComplete.call();
+            },
+            onComplete
         );
     }
 }
