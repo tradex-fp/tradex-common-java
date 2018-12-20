@@ -16,15 +16,15 @@ public class MarketIndexPeriodResponse {
     private double tradingValue;
     private String date;
     private long dayCount;
-    private long foreignerBidVolume;
-    private long foreignerOfferVolume;
+    private long foreignerBuyVolume;
+    private long foreignerSellVolume;
 
-    public void changeForeignerBidVolume(int change) {
-        this.foreignerBidVolume += change;
+    public void changeForeignerBuyVolume(int change) {
+        this.foreignerBuyVolume += change;
     }
 
-    public void changeForeignerOfferdVolume(int change) {
-        this.foreignerOfferVolume += change;
+    public void changeForeignerSelldVolume(int change) {
+        this.foreignerSellVolume += change;
     }
 
     public void setOpen(double open) {

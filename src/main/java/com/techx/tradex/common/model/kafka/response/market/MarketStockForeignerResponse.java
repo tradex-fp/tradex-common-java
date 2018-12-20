@@ -15,8 +15,8 @@ public class MarketStockForeignerResponse {
     private long tradingVolume;
     private long tradingValue;
     private String date;
-    private long foreignerBidVolume;
-    private long foreignerOfferVolume;
+    private long foreignerBuyVolume;
+    private long foreignerSellVolume;
     private long foreignerTotalRoom;
     private long foreignerCurrentRoom;
     private double foreignerBuyAbleRatio;
