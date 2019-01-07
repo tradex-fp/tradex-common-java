@@ -38,8 +38,8 @@ public class MarketStockInfoListResponse {
     private long listedQuantity;
     private long foreignerTotalRoom;
     private long foreignerCurrentRoom;
-    private long foreignerBidVolume;
-    private long foreignerOfferVolume;
+    private long foreignerBuyVolume;
+    private long foreignerSellVolume;
 
     private List<MarketStockInfoResponse.PriceItem> bidOfferList = new ArrayList<>();
 
