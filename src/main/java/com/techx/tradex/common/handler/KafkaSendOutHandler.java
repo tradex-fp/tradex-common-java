@@ -21,7 +21,7 @@ public class KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaSendOutHandler.class);
     private static final Integer MAX_MESSAGE_KEY = Integer.MAX_VALUE;
 
-    protected ConcurrentHashMap<String, Subject> pendingRequests = new ConcurrentHashMap<>();
+    protected ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests = new ConcurrentHashMap<>();
     protected AtomicInteger messageKey = new AtomicInteger(0);
     protected LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut;
     @Setter
