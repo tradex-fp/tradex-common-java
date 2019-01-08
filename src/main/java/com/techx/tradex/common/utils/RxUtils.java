@@ -9,6 +9,7 @@ import rx.functions.Action1;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -64,8 +65,9 @@ public class RxUtils {
 
     /**
      * handle multiple futures
-     * @param func: when you want to end operation then just call operator.operate()
-     * @param finish: this method will be called when all futures has been consumed and end is ot yet reached.
+     *
+     * @param func:    when you want to end operation then just call operator.operate()
+     * @param finish:  this method will be called when all futures has been consumed and end is ot yet reached.
      * @param futures: array of futures
      */
     public static <T> void handleFutures(
@@ -77,7 +79,7 @@ public class RxUtils {
         List<Object> results = new ArrayList<>();
         AtomicBoolean end = new AtomicBoolean(false);
         Operator operator = () -> end.set(true);
-        for(CompletableFuture<? extends Object> future : futures) {
+        for (CompletableFuture<? extends Object> future : futures) {
             future.handleAsync((data, err) -> {
                 results.add(data);
                 if (!end.get()) {
@@ -104,7 +106,11 @@ public class RxUtils {
     ) {
         future.handleAsync((data, err) -> {
             if (err != null) {
-                onError(observer, err);
+                if (err instanceof CompletionException && err.getCause() != null) {
+                    onError(observer, err.getCause());
+                } else {
+                    onError(observer, err);
+                }
                 return null;
             }
             func.accept(data);
@@ -130,31 +136,31 @@ public class RxUtils {
 
     public static <T> void safeSubscribe(Observable<T> observable, Action1<T> onNext, Action1<Throwable> onError) {
         observable.subscribe(
-            t -> {
-                try {
-                    onNext.call(t);
-                } catch (Exception e) {
-                    onError.call(e);
-                }
-            },
-            onError
+                t -> {
+                    try {
+                        onNext.call(t);
+                    } catch (Exception e) {
+                        onError.call(e);
+                    }
+                },
+                onError
         );
     }
 
     public static <T> void safeSubscribe(Observable<T> observable, Action1<T> onNext, Action1<Throwable> onError, Action0 onComplete) {
         observable.subscribe(
-            t -> {
-                try {
-                    onNext.call(t);
-                } catch (Exception e) {
-                    onError.call(e);
-                }
-            },
-            err -> {
-                onError.call(err);
-                onComplete.call();
-            },
-            onComplete
+                t -> {
+                    try {
+                        onNext.call(t);
+                    } catch (Exception e) {
+                        onError.call(e);
+                    }
+                },
+                err -> {
+                    onError.call(err);
+                    onComplete.call();
+                },
+                onComplete
         );
     }
 }
