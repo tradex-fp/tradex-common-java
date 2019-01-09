@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Headers {
-    private Token token;
-    private Token secToken;
-    private String acceptLanguage;
+    protected Token token;
+    protected Token secToken;
+    protected String acceptLanguage;
 }

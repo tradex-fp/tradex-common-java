@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DataRequest {
-    private Headers headers;
+    protected Headers headers;
     protected String sourceIp;
     protected String deviceType;
 }
