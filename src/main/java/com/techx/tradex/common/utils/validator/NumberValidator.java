@@ -51,7 +51,7 @@ public class NumberValidator extends Validator<Number> {
 
     @Override
     protected Object doCheck() {
-        if (this.extract != null && this.fieldValue.doubleValue() == this.extract) {
+        if (this.extract != null && this.fieldValue.doubleValue() != this.extract) {
             return this.addError(ErrorCodeEnums.VALUE_MUST_EQUAL.name()
                     , this.fieldName, this.fieldName, String.valueOf(this.extract));
         }
