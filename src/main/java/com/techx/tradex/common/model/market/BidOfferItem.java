@@ -5,9 +5,9 @@ import lombok.Data;
 @Data
 public class BidOfferItem {
     private double bidPrice;
-    private int bidVolume;
-    private int bidVolumeChange;
+    private long bidVolume;
+    private long bidVolumeChange;
     private double offerPrice;
-    private int offerVolume;
-    private int offerVolumeChange;
+    private long offerVolume;
+    private long offerVolumeChange;
 }
