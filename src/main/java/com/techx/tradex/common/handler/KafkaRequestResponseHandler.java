@@ -2,9 +2,9 @@ package com.techx.tradex.common.handler;
 
 import com.techx.tradex.common.model.kafka.Message;
 import com.techx.tradex.common.model.kafka.MessageTypeEnum;
+import com.techx.tradex.common.utils.FutureResult;
 import com.techx.tradex.common.utils.LambdaExceptionUtil.Consumer_WithExceptions;
 import com.techx.tradex.common.utils.Pair;
-import com.techx.tradex.common.utils.Wrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import rx.Observable;
@@ -13,6 +13,7 @@ import rx.subjects.Subject;
 
 import java.io.IOException;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 
 public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaRequestResponseHandler.class);
@@ -41,18 +42,14 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         return subject;
     }
 
-    public Message sendSyncRequest(String topic, String uri, String srcId, Object content) throws IOException, InterruptedException {
-        Wrapper<Message> result = Wrapper.create(null);
+    public Message sendSyncRequest(String topic, String uri, String srcId, Object content) throws IOException, InterruptedException, ExecutionException {
+        FutureResult<Message> result = new FutureResult();
         AsyncSubject<Message> subject = AsyncSubject.create();
-        subject.subscribe((Message response) -> {
-            result.setV(response);
-            subject.notify();
-        });
+        subject.subscribe(result::setResult, result::setException);
         Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
         pendingSyncRequests.put(message.getMessageId(), subject);
         sendOut.accept(new Pair<>(this.getTopic(topic), message));
-        subject.wait();
-        return result.getV();
+        return result.getAndWait();
     }
 
     public Observable<Message> sendRequest(String topic, String uri, Object content) throws IOException {
