@@ -2,7 +2,7 @@ package com.techx.tradex.common.constants;
 
 public enum StockSecuritiesTypeEnum {
 
-    ALL("ALL"), STOCK("STOCK"), ETF("ETF"), FUNDS("FUND");
+    ALL("ALL"), STOCK("STOCK"), ETF("ETF"), FUND("FUND");
 
     private String value;
 
