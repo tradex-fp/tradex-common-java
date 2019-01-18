@@ -20,9 +20,11 @@ public class FutureResult<T> implements Future<T> {
         if (this.isDone) {
             return false;
         }
-        this.result = result;
-        this.isDone = true;
-        lock.notify();
+        synchronized (lock) {
+            this.result = result;
+            this.isDone = true;
+            lock.notify();
+        }
         return true;
     }
 
@@ -30,9 +32,11 @@ public class FutureResult<T> implements Future<T> {
         if (this.isDone) {
             return false;
         }
-        this.e = new ExecutionException(e);
-        this.isDone = true;
-        lock.notify();
+        synchronized (lock) {
+            this.e = new ExecutionException(e);
+            this.isDone = true;
+            lock.notify();
+        }
         return true;
     }
 
