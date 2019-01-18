@@ -2,6 +2,7 @@ package com.techx.tradex.common.handler;
 
 import com.techx.tradex.common.model.kafka.Message;
 import com.techx.tradex.common.model.kafka.MessageTypeEnum;
+import com.techx.tradex.common.utils.FutureResult;
 import com.techx.tradex.common.utils.LambdaExceptionUtil.Consumer_WithExceptions;
 import com.techx.tradex.common.utils.Pair;
 import org.slf4j.Logger;
@@ -11,10 +12,13 @@ import rx.subjects.AsyncSubject;
 import rx.subjects.Subject;
 
 import java.io.IOException;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 
 public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaRequestResponseHandler.class);
     protected String responseTopic;
+    protected ConcurrentHashMap<String, Subject<Message, Message>> pendingSyncRequests = new ConcurrentHashMap<>();
 
     protected KafkaRequestResponseHandler() {
 
@@ -30,7 +34,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         this.commonSendOut = commonSendOut;
     }
 
-    public Observable sendRequest(String topic, String uri, String srcId, Object content) throws IOException {
+    public Observable<Message> sendRequest(String topic, String uri, String srcId, Object content) throws IOException {
         AsyncSubject subject = AsyncSubject.create();
         Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
         pendingRequests.put(message.getMessageId(), subject);
@@ -38,7 +42,17 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         return subject;
     }
 
-    public Observable sendRequest(String topic, String uri, Object content) throws IOException {
+    public Message sendSyncRequest(String topic, String uri, String srcId, Object content) throws IOException, InterruptedException, ExecutionException {
+        FutureResult<Message> result = new FutureResult();
+        AsyncSubject<Message> subject = AsyncSubject.create();
+        subject.subscribe(result::setResult, result::setException);
+        Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
+        pendingSyncRequests.put(message.getMessageId(), subject);
+        sendOut.accept(new Pair<>(this.getTopic(topic), message));
+        return result.getAndWait();
+    }
+
+    public Observable<Message> sendRequest(String topic, String uri, Object content) throws IOException {
         return this.sendRequest(topic, uri, this.sourceId, content);
     }
 
@@ -86,12 +100,19 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     }
 
     public void processMessage(Message message) {
-        if (message.getMessageType() == MessageTypeEnum.RESPONSE
-                && this.pendingRequests.containsKey(message.getMessageId())) {
-            Subject subject = this.pendingRequests.get(message.getMessageId());
-            subject.onNext(message.getData());
-            subject.onCompleted();
+        if (message.getMessageType() == MessageTypeEnum.RESPONSE) {
+            if (this.pendingRequests.containsKey(message.getMessageId())) {
+                response(message, this.pendingRequests);
+            } else if (this.pendingSyncRequests.containsKey(message.getMessageId())) {
+                response(message, this.pendingSyncRequests);
+            }
         }
+    }
+
+    private void response(Message message, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
+        Subject<Message, Message> subject = pendingRequests.get(message.getMessageId());
+        subject.onNext(message);
+        subject.onCompleted();
     }
 
 }

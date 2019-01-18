@@ -5,6 +5,7 @@ import com.techx.tradex.common.constants.ErrorCodeEnums;
 public class NumberValidator extends Validator<Number> {
     private Double min;
     private Double max;
+    private Double extract;
     private boolean eq;
     public NumberValidator(String fieldName, Number fieldValue) {
         super(fieldName, fieldValue);
@@ -37,8 +38,23 @@ public class NumberValidator extends Validator<Number> {
         return this;
     }
 
+    public NumberValidator extract(int extract) {
+        return this.extract((double) extract);
+    }
+    public NumberValidator extract(long extract) {
+        return this.extract((double) extract);
+    }
+    public NumberValidator extract(double extract) {
+        this.extract = extract;
+        return this;
+    }
+
     @Override
     protected Object doCheck() {
+        if (this.extract != null && this.fieldValue.doubleValue() != this.extract) {
+            return this.addError(ErrorCodeEnums.VALUE_MUST_EQUAL.name()
+                    , this.fieldName, this.fieldName, String.valueOf(this.extract));
+        }
         if (this.min != null) {
             if (this.eq && this.fieldValue.doubleValue() < this.min) {
                 return this.addError(ErrorCodeEnums.VALUE_MUST_LESS.name()
