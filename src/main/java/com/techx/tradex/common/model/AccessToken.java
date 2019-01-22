@@ -1,0 +1,31 @@
+package com.techx.tradex.common.model;
+
+import com.techx.tradex.common.model.aaa.Token;
+import lombok.Data;
+
+@Data
+public class AccessToken extends TokenExtendData {
+    private String dm;
+    private Long uId;
+    private Long cId;
+    private Long suId;
+    private Long lm;
+    private Long rId;
+    private String sc;
+
+    public Token to() {
+        Token token = new Token();
+        token.setDomain(this.dm);
+        token.setUserId(this.uId);
+        token.setClientId(this.cId);
+        token.setServiceUserId(this.suId);
+        token.setRefreshTokenId(this.rId);
+        token.setServiceCode(this.sc);
+        token.setConnectionId(this.conId);
+        token.setLoginMethod(this.lm);
+        token.setScopeGroupIds(this.sgIds);
+        token.setUserData(this.ud);
+        token.setServiceUsername(this.su);
+        return token;
+    }
+}
