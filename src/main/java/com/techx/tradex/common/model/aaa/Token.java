@@ -3,6 +3,8 @@ package com.techx.tradex.common.model.aaa;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class Token {
     private String domain;
@@ -22,7 +24,7 @@ public class Token {
     @Data
     public static class UserData {
         private String username;
-        private String orderKeys;
+        private List<String> orderKeys;
         private String identifierNumber;
         private String branchCode;
         private String mngDeptCode;
