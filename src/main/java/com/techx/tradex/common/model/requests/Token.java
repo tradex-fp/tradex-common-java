@@ -3,8 +3,10 @@ package com.techx.tradex.common.model.requests;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Token {
     protected String domain;
@@ -22,6 +24,7 @@ public class Token {
     protected UserData userData;
 
     @Data
+    @NoArgsConstructor
     @JsonIgnoreProperties(ignoreUnknown = true)
     public class UserData {
         protected String username;

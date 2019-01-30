@@ -2,8 +2,10 @@ package com.techx.tradex.common.model;
 
 import com.techx.tradex.common.model.requests.Token;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 public class AccessToken extends TokenExtendData {
     private String dm;
     private Long uId;
