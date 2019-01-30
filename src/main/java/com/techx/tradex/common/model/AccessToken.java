@@ -1,6 +1,6 @@
 package com.techx.tradex.common.model;
 
-import com.techx.tradex.common.model.aaa.Token;
+import com.techx.tradex.common.model.requests.Token;
 import lombok.Data;
 
 @Data
@@ -16,7 +16,7 @@ public class AccessToken extends TokenExtendData {
     public Token to() {
         Token token = new Token();
         token.setDomain(this.dm);
-        token.setUserId(this.uId);
+        token.setUserId(this.uId != null ? this.uId.toString() : "");
         token.setClientId(this.cId);
         token.setServiceUserId(this.suId);
         token.setRefreshTokenId(this.rId);

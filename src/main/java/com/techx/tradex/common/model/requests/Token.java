@@ -1,6 +1,7 @@
 package com.techx.tradex.common.model.requests;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import lombok.Data;
 
 @Data
@@ -9,14 +10,14 @@ public class Token {
     protected String domain;
     protected String userId;
     protected String serviceCode;
-    protected String connectionId;
+    protected BaseAfterLoginRequest.ConnectionId connectionId;
     protected String serviceId;
     protected String serviceName;
-    protected int clientId;
-    protected int serviceUserId;
-    protected int loginMethod;
-    protected int refreshTokenId;
-    protected int[] scopeGroupIds;
+    protected Long clientId;
+    protected Long serviceUserId;
+    protected Long loginMethod;
+    protected Long refreshTokenId;
+    protected Long[] scopeGroupIds;
     protected String serviceUsername;
     protected UserData userData;
 
