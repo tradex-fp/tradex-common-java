@@ -26,7 +26,7 @@ public class Token {
     @Data
     @NoArgsConstructor
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public class UserData {
+    public static class UserData {
         protected String username;
         protected String[] orderKeys;
         protected String identifierNumber;
