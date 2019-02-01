@@ -22,7 +22,7 @@ public class Message {
         return objectMapper.readValue(objectMapper.writeValueAsBytes(data), clazz);
     }
 
-    public <T> T getData(ObjectMapper objectMapper, TypeReference typeReference) throws IOException {
+    public <T> T getData(ObjectMapper objectMapper, TypeReference<T> typeReference) throws IOException {
         return objectMapper.readValue(objectMapper.writeValueAsBytes(data), typeReference);
     }
 
