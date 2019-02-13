@@ -1,5 +1,5 @@
 package com.techx.tradex.common.constants;
 
 public enum AutoType {
-    STOCK, INDEX, FUTURES
+    STOCK, INDEX, FUTURES, BOND
 }
