@@ -21,12 +21,12 @@ public class Message<T extends Object> {
     protected StreamState streamState;
     protected Integer streamIndex;
 
-    public <E> E getData(ObjectMapper objectMapper, Class<E> clazz) throws IOException {
-        return objectMapper.readValue(objectMapper.writeValueAsBytes(data), clazz);
+    public static <E> E getData(ObjectMapper objectMapper, Message message, Class<E> clazz) throws IOException {
+        return objectMapper.readValue(objectMapper.writeValueAsBytes(message.getData()), clazz);
     }
 
-    public <E> E getData(ObjectMapper objectMapper, TypeReference<E> typeReference) throws IOException {
-        return objectMapper.readValue(objectMapper.writeValueAsBytes(data), typeReference);
+    public static <E> E getData(ObjectMapper objectMapper, Message message, TypeReference<E> typeReference) throws IOException {
+        return objectMapper.readValue(objectMapper.writeValueAsBytes(message.getData()), typeReference);
     }
 
     protected static <T> void update(Message<T> message, String uri, String sourceId, T data) {
