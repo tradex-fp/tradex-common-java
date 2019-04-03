@@ -9,32 +9,38 @@ import java.io.IOException;
 import java.util.UUID;
 
 @Data
-public class Message {
-    private MessageTypeEnum messageType;
-    private String sourceId;
-    private String transactionId;
-    private String messageId;
-    private String uri;
-    private ResponseDestination responseDestination;
-    private Object data;
+public class Message<T extends Object> {
+    protected MessageTypeEnum messageType;
+    protected String sourceId;
+    protected String transactionId;
+    protected String messageId;
+    protected String uri;
+    protected ResponseDestination responseDestination;
+    protected T data;
+    protected Boolean stream;
+    protected StreamState streamState;
+    protected Integer streamIndex;
 
-    public <T> T getData(ObjectMapper objectMapper, Class<T> clazz) throws IOException {
+    public <E> E getData(ObjectMapper objectMapper, Class<E> clazz) throws IOException {
         return objectMapper.readValue(objectMapper.writeValueAsBytes(data), clazz);
     }
 
-    public <T> T getData(ObjectMapper objectMapper, TypeReference<T> typeReference) throws IOException {
+    public <E> E getData(ObjectMapper objectMapper, TypeReference<E> typeReference) throws IOException {
         return objectMapper.readValue(objectMapper.writeValueAsBytes(data), typeReference);
     }
 
-    public static Message create(String uri, String sourceId, Object data) {
-        Message message = new Message();
+    protected static <T> void update(Message<T> message, String uri, String sourceId, T data) {
         message.setMessageType(MessageTypeEnum.MESSAGE);
         message.setSourceId(sourceId);
         message.setMessageId(UUID.randomUUID().toString());
         message.setUri(uri);
         message.setResponseDestination(null);
         message.setData(data);
+    }
 
+    public static Message create(String uri, String sourceId, Object data) {
+        Message message = new Message();
+        update(message, uri, sourceId, data);
         return message;
     }
 
@@ -52,5 +58,9 @@ public class Message {
             return ((Body) this.data).getMessageKey();
         }
         return null;
+    }
+
+    public enum StreamState {
+        NORMAL, FINSISH, ERROR;
     }
 }

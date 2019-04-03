@@ -11,25 +11,23 @@ public class StringUtils {
 
     public static String getDisplayName(String firstName, String lastName) {
         if (isEmpty(firstName)) {
-            return isEmpty(lastName)? null : lastName;
+            return isEmpty(lastName) ? null : lastName;
         } else {
-            return isEmpty(lastName)? firstName : String.format("%s %s", lastName, firstName);
+            return isEmpty(lastName) ? firstName : String.format("%s %s", lastName, firstName);
         }
     }
 
     public static String replaceAll(String object, Character search, String replace) {
         int objectLength = object.length();
-        StringBuilder sb = new StringBuilder();
-        boolean match = false;
-        for (int i =0; i < objectLength; i++) {
+        StringBuilder sb = new StringBuilder(objectLength * replace.length());
+        for (int i = 0; i < objectLength; i++) {
             Character c = object.charAt(i);
             if (c == search) {
-                match = true;
                 sb.append(replace);
             } else {
                 sb.append(c);
             }
         }
-        return match ? sb.toString() : object;
+        return sb.toString();
     }
 }
