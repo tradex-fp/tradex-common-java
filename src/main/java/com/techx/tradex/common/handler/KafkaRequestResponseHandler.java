@@ -1,24 +1,35 @@
 package com.techx.tradex.common.handler;
 
+import com.techx.tradex.common.exceptions.QueryTimeoutException;
 import com.techx.tradex.common.model.kafka.Message;
 import com.techx.tradex.common.model.kafka.MessageTypeEnum;
+import com.techx.tradex.common.model.responses.Response;
 import com.techx.tradex.common.utils.FutureResult;
 import com.techx.tradex.common.utils.LambdaExceptionUtil.Consumer_WithExceptions;
 import com.techx.tradex.common.utils.Pair;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import rx.Observable;
+import rx.exceptions.OnErrorNotImplementedException;
 import rx.subjects.AsyncSubject;
 import rx.subjects.Subject;
 
 import java.io.IOException;
+import java.util.Timer;
+import java.util.TimerTask;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 
 public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaRequestResponseHandler.class);
+    /**
+     * expiredAt in seconds
+     */
+    protected int defaultTimeout = 180000;
     protected String responseTopic;
     protected ConcurrentHashMap<String, Subject<Message, Message>> pendingSyncRequests = new ConcurrentHashMap<>();
+    protected ConcurrentHashMap<String, TimeoutData> timeoutChecks = new ConcurrentHashMap<>();
+    protected Timer timeoutTimer = new Timer();
 
     protected KafkaRequestResponseHandler() {
 
@@ -35,20 +46,33 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     }
 
     public Observable<Message> sendRequest(String topic, String uri, String srcId, Object content) throws IOException {
+        return this.sendRequest(topic, uri, srcId, content, null);
+    }
+
+    public Observable<Message> sendRequest(String topic, String uri, String srcId, Object content, Integer timeout) throws IOException {
+        int timeOut = timeout == null ? defaultTimeout : timeout;
         AsyncSubject subject = AsyncSubject.create();
         Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
+        TimeoutData timeoutData = new TimeoutData(message.getMessageId(), timeOut);
         pendingRequests.put(message.getMessageId(), subject);
+        timeoutChecks.put(message.getMessageId(), timeoutData);
         sendOut.accept(new Pair<>(this.getTopic(topic), message));
+        this.checkTimeout(message.getMessageId(), timeout);
         return subject;
     }
 
     public Message sendSyncRequest(String topic, String uri, String srcId, Object content) throws IOException, InterruptedException, ExecutionException {
+        return this.sendSyncRequest(topic, uri, srcId, content, null);
+    }
+
+    public Message sendSyncRequest(String topic, String uri, String srcId, Object content, Integer timeout) throws IOException, InterruptedException, ExecutionException {
         FutureResult<Message> result = new FutureResult();
         AsyncSubject<Message> subject = AsyncSubject.create();
         subject.subscribe(result::setResult, result::setException);
         Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
         pendingSyncRequests.put(message.getMessageId(), subject);
         sendOut.accept(new Pair<>(this.getTopic(topic), message));
+        this.checkTimeout(message.getMessageId(), timeout);
         return result.getAndWait();
     }
 
@@ -94,11 +118,6 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         return null;
     }
 
-
-    protected void extendedProcess(Message message) {
-        // for derived class
-    }
-
     public void processMessage(Message message) {
         if (message.getMessageType() == MessageTypeEnum.RESPONSE) {
             if (this.pendingRequests.containsKey(message.getMessageId())) {
@@ -109,10 +128,70 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         }
     }
 
-    private void response(Message message, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
-        Subject<Message, Message> subject = pendingRequests.get(message.getMessageId());
-        subject.onNext(message);
-        subject.onCompleted();
+    public void setDefaultTimeout(int defaultTimeout) {
+        this.defaultTimeout = defaultTimeout;
     }
 
+    private void response(Message message, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
+        this.response(null, message, null, pendingRequests);
+    }
+
+    private void responseError(String messageId, Throwable e, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
+        this.response(messageId, null, e, pendingRequests);
+    }
+
+    private void response(String messageId, Message message, Throwable e, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
+        String msgId = messageId == null ? message.getMessageId() : messageId;
+        Subject<Message, Message> subject = pendingRequests.get(msgId);
+        if (subject != null) {
+            pendingRequests.remove(msgId);
+            if (message != null) {
+                subject.onNext(message);
+                subject.onCompleted();
+            } else {
+                try {
+                    subject.onError(e);
+                } catch (OnErrorNotImplementedException err) {
+                    subject.onNext(createMessage(MessageTypeEnum.RESPONSE, "", null, "ERROR_UNHANDLED", Response.fromException(e)));
+                    subject.onCompleted();
+                }
+            }
+        }
+        TimeoutData timeoutData = timeoutChecks.get(msgId);
+        if (timeoutData != null) {
+            timeoutData.cancel();
+            timeoutChecks.remove(msgId);
+        }
+    }
+
+    private void checkTimeout(String messageId, Integer timeout) {
+        int timeOut = timeout == null ? defaultTimeout : timeout;
+        TimeoutData timeoutData = new TimeoutData(messageId, timeOut);
+        timeoutChecks.put(messageId, timeoutData);
+        this.timeoutTimer.schedule(timeoutData, timeOut);
+    }
+
+
+    private class TimeoutData extends TimerTask {
+        boolean isSynchronization = false;
+        String messageId;
+
+        public TimeoutData(String messageId, int timeout) {
+            this.messageId = messageId;
+        }
+
+        public TimeoutData sync() {
+            this.isSynchronization = true;
+            return this;
+        }
+
+        @Override
+        public void run() {
+            if (isSynchronization) {
+                responseError(messageId, new QueryTimeoutException(), pendingSyncRequests);
+            } else {
+                responseError(messageId, new QueryTimeoutException(), pendingRequests);
+            }
+        }
+    }
 }

@@ -3,6 +3,7 @@ package com.techx.tradex.common.handler;
 import com.techx.tradex.common.model.kafka.Message;
 import com.techx.tradex.common.model.kafka.MessageTypeEnum;
 import com.techx.tradex.common.model.kafka.ResponseDestination;
+import com.techx.tradex.common.model.kafka.StreamMessage;
 import com.techx.tradex.common.utils.LambdaExceptionUtil;
 import com.techx.tradex.common.utils.Pair;
 import lombok.Setter;
@@ -12,10 +13,12 @@ import rx.subjects.Subject;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Stream;
 
 public class KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaSendOutHandler.class);
@@ -30,6 +33,31 @@ public class KafkaSendOutHandler {
 
     protected int getMessageKey() {
         return this.messageKey.getAndUpdate(current -> current == MAX_MESSAGE_KEY ? 0 : current + 1);
+    }
+
+    public <T> void sendStream(String topic, String uri, Stream<T> content) throws IOException {
+        this.sendStream(topic, uri, content, 50);
+    }
+
+    public <T> void sendStream(String topic, String uri, Stream<T> content, int numberOfItemPerPackage) throws IOException {
+        AtomicInteger index = new AtomicInteger(0);
+        StreamMessage<T> message = StreamMessage.create(uri, this.sourceId);
+        Iterator<T> it = content.iterator();
+        try {
+            while (it.hasNext()) {
+                if (index.incrementAndGet() % numberOfItemPerPackage == 0) {
+                    sendOut.accept(new Pair<>(this.getTopic(topic), message));
+                    message = message.split();
+                }
+                message.add(it.next());
+            }
+        } catch (Exception e) {
+            message.setStreamState(Message.StreamState.ERROR);
+        }
+        if (message.getStreamState() != Message.StreamState.ERROR) {
+            message.end();
+        }
+        sendOut.accept(new Pair<>(this.getTopic(topic), message.end()));
     }
 
     public Message sendMessageSafe(String topic, String uri, Object content, String responseTopic) {

@@ -1,5 +1,8 @@
 package com.techx.tradex.common.model.responses;
 
+import com.techx.tradex.common.exceptions.FieldError;
+import com.techx.tradex.common.exceptions.GeneralException;
+import com.techx.tradex.common.exceptions.SubErrorsException;
 import com.techx.tradex.common.model.kafka.DefaultPartitionBody;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,6 +10,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Data
 @NoArgsConstructor
@@ -24,5 +28,21 @@ public class Status implements DefaultPartitionBody {
     public Status add(Error error) {
         this.params.add(error);
         return this;
+    }
+
+    public GeneralException create() {
+        if (this.params.isEmpty()) {
+            return new GeneralException(
+                    this.code,
+                    messageParams
+            );
+        }
+        SubErrorsException err = new SubErrorsException(this.code, this.messageParams);
+        err.getErrors().addAll(
+                this.params.stream().map(error
+                        -> new FieldError(error.getCode(), error.getParam(), error.getMessageParams())
+                ).collect(Collectors.toList())
+        );
+        return err;
     }
 }
