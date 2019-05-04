@@ -28,11 +28,11 @@ public class Token {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class UserData {
         protected String username;
-        protected String[] orderKeys;
         protected String identifierNumber;
         protected String branchCode;
         protected String mngDeptCode;
         protected String deptCode;
         protected String agencyNumber;
+        protected String caThumbprint;
     }
 }
