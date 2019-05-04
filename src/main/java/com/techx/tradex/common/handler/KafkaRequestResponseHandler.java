@@ -20,6 +20,10 @@ import java.util.TimerTask;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 
+/**
+ * This class is used when you want to send a request and receive response
+ * To use this class. extend it and provide the sendOut
+ */
 public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaRequestResponseHandler.class);
     /**

@@ -163,4 +163,15 @@ public class RxUtils {
                 onComplete
         );
     }
+
+    public static <T> CompletableFuture<T> parse(
+            Observable<T> observable
+    ) {
+        CompletableFuture<T> future = new CompletableFuture<>();
+        observable.subscribe(
+                future::complete,
+                future::completeExceptionally
+        );
+        return future;
+    }
 }

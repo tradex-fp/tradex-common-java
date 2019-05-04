@@ -6,6 +6,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
+import java.util.TimeZone;
 
 public class DefaultUtils {
     private DefaultUtils() {
@@ -13,6 +14,12 @@ public class DefaultUtils {
 
     public static final SimpleDateFormat DATE_FORMAT() {
         return new SimpleDateFormat("yyyyMMdd");
+    }
+
+    public static final SimpleDateFormat DATE_FORMAT_UTC() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+        sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return sdf;
     }
 
     public static final SimpleDateFormat DATETIME_FORMAT() {
@@ -53,4 +60,14 @@ public class DefaultUtils {
             return null;
         }
     };
+
+//    public static void main(String[] args) {
+//        try {
+//            System.out.println(DATE_FORMAT().parse("20180920"));
+//            System.out.println(DATE_FORMAT_UTC().parse("20180920"));
+//            System.out.println(DATE_FORMAT_UTC().parse("20180920"));
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//    }
 }
