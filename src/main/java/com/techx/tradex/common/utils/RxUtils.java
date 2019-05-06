@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -147,6 +148,38 @@ public class RxUtils {
         );
     }
 
+    public static <T> void safeSubscribeAll(Action1<T> onNext, Action1<Throwable> onError, Action0 onComplete, Observable<T> ...observables) {
+        final AtomicInteger totalResult = new AtomicInteger(0);
+        final int total = observables.length;
+        Action0 complete = () -> {
+            if (totalResult.get() >= total) {
+                onComplete.call();
+            }
+        };
+        for (Observable<T> observable : observables) {
+            observable.subscribe(
+                    t -> {
+                        try {
+                            onNext.call(t);
+                            totalResult.incrementAndGet();
+                        } catch (Exception e) {
+                            onError.call(e);
+                        }
+                    },
+                    err -> {
+                        try {
+                            onError.call(err);
+                        } catch (Throwable e) {
+                            e.printStackTrace();
+                        }
+                        totalResult.incrementAndGet();
+                        complete.call();
+                    },
+                    complete
+            );
+        }
+    }
+
     public static <T> void safeSubscribe(Observable<T> observable, Action1<T> onNext, Action1<Throwable> onError, Action0 onComplete) {
         observable.subscribe(
                 t -> {
@@ -157,8 +190,14 @@ public class RxUtils {
                     }
                 },
                 err -> {
-                    onError.call(err);
-                    onComplete.call();
+                    try {
+                        onError.call(err);
+                    } catch (Throwable e) {
+                        e.printStackTrace();
+                    }
+                    if (onComplete != null) {
+                        onComplete.call();
+                    }
                 },
                 onComplete
         );
