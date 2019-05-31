@@ -5,6 +5,8 @@ import com.techx.tradex.common.model.kafka.BaseAfterLoginRequest;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -34,5 +36,6 @@ public class Token {
         protected String deptCode;
         protected String agencyNumber;
         protected String caThumbprint;
+        protected List<String> accountNumbers;
     }
 }
