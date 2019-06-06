@@ -9,7 +9,7 @@ public class StockQuoteUpdate {
     private double open;
     private double high;
     private double low;
-    private double close;
+    private double last;
     private double change;
     private double rate;
     private String highTime;
