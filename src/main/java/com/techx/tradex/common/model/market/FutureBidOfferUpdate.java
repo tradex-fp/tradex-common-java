@@ -5,7 +5,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class FutureBidOfferUpdate {
+public class FutureBidOfferUpdate implements IMarketData {
     private List<BidOfferItem> bidOfferList = null;
     private String code;
     private String time;

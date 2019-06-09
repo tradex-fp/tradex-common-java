@@ -5,7 +5,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class BidOfferUpdate {
+public class BidOfferUpdate implements IMarketData {
     private String code;
     private Double time;
     private Double bidPrice;

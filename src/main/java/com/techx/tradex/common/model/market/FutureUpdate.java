@@ -4,7 +4,7 @@ package com.techx.tradex.common.model.market;
 import lombok.Data;
 
 @Data
-public class FutureUpdate {
+public class FutureUpdate implements IMarketData {
     private String code;
     private String time;
     private String refCode;

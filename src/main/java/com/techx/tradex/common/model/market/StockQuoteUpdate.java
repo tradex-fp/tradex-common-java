@@ -3,7 +3,7 @@ package com.techx.tradex.common.model.market;
 import lombok.Data;
 
 @Data
-public class StockQuoteUpdate {
+public class StockQuoteUpdate implements IMarketData {
     private String code;
     private String time;
     private double open;
