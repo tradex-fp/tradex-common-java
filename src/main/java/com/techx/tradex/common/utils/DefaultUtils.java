@@ -4,13 +4,24 @@ import com.techx.tradex.common.utils.validator.IValidator;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.format.ResolverStyle;
+import java.time.temporal.ChronoField;
 import java.util.Date;
+import java.util.Locale;
 import java.util.TimeZone;
 
 public class DefaultUtils {
     private DefaultUtils() {
     }
+
+    public static final DateTimeFormatter TIME_FORMAT = new DateTimeFormatterBuilder()
+            .appendValue(ChronoField.HOUR_OF_DAY, 2)
+            .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
+            .appendValue(ChronoField.SECOND_OF_MINUTE, 2)
+            .toFormatter();
 
     public static final SimpleDateFormat DATE_FORMAT() {
         return new SimpleDateFormat("yyyyMMdd");
@@ -61,13 +72,21 @@ public class DefaultUtils {
         }
     };
 
+    public static LocalTime convertTimeStringToLocalTime(String time) {
+        return LocalTime.parse(time, TIME_FORMAT);
+    }
+
 //    public static void main(String[] args) {
 //        try {
-//            System.out.println(DATE_FORMAT().parse("20180920"));
-//            System.out.println(DATE_FORMAT_UTC().parse("20180920"));
-//            System.out.println(DATE_FORMAT_UTC().parse("20180920"));
+//            LocalTime.parse()
+//            System.out.println(convertTimeStringToLocalTime("101625"));
+//            System.out.println(convertTimeStringToLocalTime("224523"));
+//            Locale.setDefault(Locale.CANADA);
+//            System.out.println(convertTimeStringToLocalTime("101625"));
+//            System.out.println(convertTimeStringToLocalTime("224523"));
 //        } catch (Exception e) {
 //            e.printStackTrace();
 //        }
 //    }
+
 }
