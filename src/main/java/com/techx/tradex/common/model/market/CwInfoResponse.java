@@ -31,6 +31,7 @@ public class CwInfoResponse {
     private Double underlyingAssetRate;
     private String market;
     private String time;
+    private String lastTradingTime;
     private String highTime;
     private String lowTime;
     private Long tradingVolume;

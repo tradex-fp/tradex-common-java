@@ -2,5 +2,5 @@ package com.techx.tradex.common.model.market;
 
 import java.util.ArrayList;
 
-public class StockInfoListResponse extends ArrayList<StockPriceResponse> {
+public class StockInfoListResponse extends ArrayList<StockInfoResponse> {
 }
