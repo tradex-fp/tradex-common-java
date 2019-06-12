@@ -4,6 +4,7 @@ import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Data
 public class LocaleResponse extends ArrayList<LocaleResponse.LocaleItem> {
@@ -12,6 +13,7 @@ public class LocaleResponse extends ArrayList<LocaleResponse.LocaleItem> {
     public static class File {
         private String namespace;
         private String url;
+        private Map<String, String> content;
     }
 
     @Data
