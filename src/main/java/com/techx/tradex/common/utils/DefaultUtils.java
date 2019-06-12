@@ -2,15 +2,14 @@ package com.techx.tradex.common.utils;
 
 import com.techx.tradex.common.utils.validator.IValidator;
 
+import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
-import java.time.format.ResolverStyle;
 import java.time.temporal.ChronoField;
 import java.util.Date;
-import java.util.Locale;
 import java.util.TimeZone;
 
 public class DefaultUtils {
@@ -74,6 +73,10 @@ public class DefaultUtils {
 
     public static LocalTime convertTimeStringToLocalTime(String time) {
         return LocalTime.parse(time, TIME_FORMAT);
+    }
+
+    public static LocalTime convertTimeStampToLocalTime(Timestamp time) {
+        return time.toLocalDateTime().toLocalTime();
     }
 
 //    public static void main(String[] args) {

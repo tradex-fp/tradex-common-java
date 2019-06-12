@@ -18,6 +18,7 @@ public class FutureInfoResponse {
     private String ceilingFloorEqual;
     private String market;
     private String time;
+    private String lastTradingTime;
     private Double ceilingPrice;
     private Double floorPrice;
     private Double referencePrice;
