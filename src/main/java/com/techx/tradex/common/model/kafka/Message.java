@@ -29,6 +29,15 @@ public class Message<T extends Object> {
         return objectMapper.readValue(objectMapper.writeValueAsBytes(message.getData()), typeReference);
     }
 
+
+    public <E> E getData(ObjectMapper objectMapper, Class<E> clazz) throws IOException {
+        return Message.getData(objectMapper, this, clazz);
+    }
+
+    public <E> E getData(ObjectMapper objectMapper, TypeReference<E> typeReference) throws IOException {
+        return Message.getData(objectMapper, this, typeReference);
+    }
+
     protected static <T> void update(Message<T> message, String uri, String sourceId, T data) {
         message.setMessageType(MessageTypeEnum.MESSAGE);
         message.setSourceId(sourceId);
