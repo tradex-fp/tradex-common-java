@@ -11,7 +11,7 @@ public class OrderHistoryResponse {
     private String orderTime;
     private String sellBuyType;
     private String orderType;
-    private String orderQuantity;
+    private Integer orderQuantity;
     private Double orderPrice;
     private Double orderAmount;
     private Integer matchedQuantity;
