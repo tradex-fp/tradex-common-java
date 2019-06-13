@@ -76,7 +76,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
         pendingSyncRequests.put(message.getMessageId(), subject);
         sendOut.accept(new Pair<>(this.getTopic(topic), message));
-        this.checkTimeout(message.getMessageId(), timeout);
+        this.checkTimeout(message.getMessageId(), timeout, true);
         return result.getAndWait();
     }
 
@@ -169,8 +169,15 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     }
 
     private void checkTimeout(String messageId, Integer timeout) {
+        this.checkTimeout(messageId, timeout, false);
+    }
+
+    private void checkTimeout(String messageId, Integer timeout, boolean isSync) {
         int timeOut = timeout == null ? defaultTimeout : timeout;
         TimeoutData timeoutData = new TimeoutData(messageId, timeOut);
+        if (isSync) {
+            timeoutData.sync();
+        }
         timeoutChecks.put(messageId, timeoutData);
         this.timeoutTimer.schedule(timeoutData, timeOut);
     }
