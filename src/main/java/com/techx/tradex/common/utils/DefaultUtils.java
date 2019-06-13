@@ -16,6 +16,12 @@ public class DefaultUtils {
     private DefaultUtils() {
     }
 
+    public static Integer NORMAL_FETCH_COUNT = 20;
+    public static Integer LOAD_FETCH_COUNT = 100;
+    public static String DATE_FORMAT_STR = "yyyyMMdd";
+    public static String TIME_FORMAT_STR = "HHmmss";
+    public static String DATE_TIME_FORMAT_STR = "yyyyMMddHHmmss";
+
     public static final DateTimeFormatter TIME_FORMAT = new DateTimeFormatterBuilder()
             .appendValue(ChronoField.HOUR_OF_DAY, 2)
             .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
@@ -23,21 +29,27 @@ public class DefaultUtils {
             .toFormatter();
 
     public static final SimpleDateFormat DATE_FORMAT() {
-        return new SimpleDateFormat("yyyyMMdd");
+        return new SimpleDateFormat(DATE_FORMAT_STR);
     }
 
     public static final SimpleDateFormat DATE_FORMAT_UTC() {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+        SimpleDateFormat sdf = new SimpleDateFormat(DATE_FORMAT_STR);
         sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
         return sdf;
     }
 
     public static final SimpleDateFormat DATETIME_FORMAT() {
-        return new SimpleDateFormat("yyyyMMddHHmmss");
+        return new SimpleDateFormat(DATE_TIME_FORMAT_STR);
+    }
+
+    public static final SimpleDateFormat DATETIME_FORMAT_UTC() {;
+        SimpleDateFormat sdf = new SimpleDateFormat(DATE_TIME_FORMAT_STR);
+        sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return sdf;
     }
 
     public static final SimpleDateFormat TIME_DATE_FORMAT() {
-        return new SimpleDateFormat("yyyyMMddkkmmss");
+        return new SimpleDateFormat(DATE_TIME_FORMAT_STR);
     }
 
     public static final SimpleDateFormat ES_DATE_FORMAT() {
@@ -70,6 +82,10 @@ public class DefaultUtils {
             return null;
         }
     };
+
+    public static Date currentDateWithTimeUtc(String time) throws ParseException {
+        return DATETIME_FORMAT_UTC().parse(DATE_FORMAT().format(new Date()) + time);
+    }
 
     public static LocalTime convertTimeStringToLocalTime(String time) {
         return LocalTime.parse(time, TIME_FORMAT);
