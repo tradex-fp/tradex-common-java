@@ -1,10 +1,11 @@
 package com.techx.tradex.common.model.tuxedo;
 
 import com.techx.tradex.common.constants.MatchType;
+import com.techx.tradex.common.model.requests.DataRequest;
 import lombok.Data;
 
 @Data
-public class OrderHistoryRequest {
+public class OrderHistoryRequest extends DataRequest {
     private String accountNumber;
     private String subNumber;
     private String fromDate;
