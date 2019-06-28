@@ -17,6 +17,7 @@ public class Message<T extends Object> {
     protected String uri;
     protected ResponseDestination responseDestination;
     protected T data;
+    protected Long t; // time that message is sent
     protected Boolean stream;
     protected StreamState streamState;
     protected Integer streamIndex;
@@ -44,6 +45,7 @@ public class Message<T extends Object> {
         message.setMessageId(UUID.randomUUID().toString());
         message.setUri(uri);
         message.setResponseDestination(null);
+        message.setT(System.currentTimeMillis());
         message.setData(data);
     }
 

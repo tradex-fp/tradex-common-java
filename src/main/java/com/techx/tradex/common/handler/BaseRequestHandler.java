@@ -24,6 +24,7 @@ import java.util.function.Supplier;
  */
 public abstract class BaseRequestHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(BaseRequestHandler.class);
+    private int expiredAt = 10000;
 
     public BaseRequestHandler(
             LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut
@@ -41,12 +42,21 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         this.process(message, logError);
     }
 
+    public void setExpiredAt(int expiredAt) {
+        this.expiredAt = expiredAt;
+    }
+
     public void process(Message message) {
         this.process(message, null);
     }
 
     public void process(Message message, Consumer<Exception> logError) {
         try {
+            if (this.expiredAt > 0 && message.getT() != null && message.getT() > 0
+                    && System.currentTimeMillis() - message.getT() > this.expiredAt) {
+                log.info("ignore message {} since it's too old", message);
+                return;
+            }
             Object result = this.handle(message);
             try {
                 if (result == null) {
