@@ -5,6 +5,7 @@ import com.techx.tradex.common.utils.validator.IValidator;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
@@ -99,6 +100,12 @@ public class DefaultUtils {
 
     public static LocalTime convertTimeStampToLocalTime(Timestamp time) {
         return time.toLocalDateTime().toLocalTime();
+    }
+
+    public static Timestamp convertLocalTimeToTimeStamp(LocalTime time) {
+        Timestamp t = new Timestamp(System.currentTimeMillis());
+        LocalDateTime lct = time.atDate(t.toLocalDateTime().toLocalDate());
+        return Timestamp.valueOf(lct);
     }
 
 //    public static void main(String[] args) {
