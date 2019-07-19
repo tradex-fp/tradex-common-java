@@ -20,7 +20,10 @@ public class CommonRequestHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(CommonRequestHandler.class);
 
     private LambdaExceptionUtil.Function_WithExceptions<Message, Observable, Exception> processWithException;
-    private Function<Message, Observable> process;
+    protected Function<Message, Observable> process;
+
+    public CommonRequestHandler() {
+    }
 
     public CommonRequestHandler(
             LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut
@@ -42,9 +45,8 @@ public class CommonRequestHandler extends KafkaSendOutHandler {
         this.commonSendOut = commonSendOut;
     }
 
-    public void process(Supplier<Message> messageProvider, Consumer<Exception> logError) {
+    public void process(Message message, Consumer<Exception> logError) {
         try {
-            Message message = messageProvider.get();
             Observable<?> observable = null;
             try {
                 if (process != null) {
@@ -71,6 +73,11 @@ public class CommonRequestHandler extends KafkaSendOutHandler {
                 log.error("There is an message cannot read as String", e);
             }
         }
+    }
+
+    public void process(Supplier<Message> messageProvider, Consumer<Exception> logError) {
+        Message message = messageProvider.get();
+        this.process(message, logError);
     }
 
     private void response(Message message, Response response) {

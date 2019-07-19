@@ -6,6 +6,7 @@ import com.techx.tradex.common.model.kafka.ResponseDestination;
 import com.techx.tradex.common.model.kafka.StreamMessage;
 import com.techx.tradex.common.utils.LambdaExceptionUtil;
 import com.techx.tradex.common.utils.Pair;
+import lombok.Getter;
 import lombok.Setter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,9 +27,11 @@ public class KafkaSendOutHandler {
 
     protected ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests = new ConcurrentHashMap<>();
     protected AtomicInteger messageKey = new AtomicInteger(0);
+    @Getter
     protected LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut;
     @Setter
     protected String sourceId;
+    @Getter
     protected String commonSendOut;
 
     protected int getMessageKey() {
