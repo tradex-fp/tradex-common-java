@@ -43,13 +43,13 @@ public class DefaultUtils {
         return new SimpleDateFormat(DATE_TIME_FORMAT_STR);
     }
 
-    public static final SimpleDateFormat DATETIME_FORMAT_UTC() {;
+    public static final SimpleDateFormat DATETIME_FORMAT_UTC() {
         SimpleDateFormat sdf = new SimpleDateFormat(DATE_TIME_FORMAT_STR);
         sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
         return sdf;
     }
 
-    public static final SimpleDateFormat TIME_FORMAT_UTC() {;
+    public static final SimpleDateFormat TIME_FORMAT_UTC() {
         SimpleDateFormat sdf = new SimpleDateFormat(TIME_FORMAT_STR);
         sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
         return sdf;
