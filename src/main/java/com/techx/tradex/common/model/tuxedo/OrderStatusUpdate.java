@@ -4,21 +4,22 @@ import lombok.Data;
 
 @Data
 public class OrderStatusUpdate {
-    private String orderNo;
-    private String originalOrderNo;
-    private String price;
-    private String qty;
-    private String accountNo;
-    private String tradingType;
+    private String orderNumber;
+    private String originalOrderNumber;
+    private double orderPrice;
+    private int orderQuantity;
+    private String accountNumber;
+    private String sellBuyType;
     private String marketType;
     private String time;
-    private String crrtCnclQty;
-    private String exeNo;
-    private String exePrice;
-    private String exeQty;
-    private String totalQty;
+    private String execNo;
+    private double matchPrice;
+    private int matchQuantity;
+    private int totalMatchQuantity;
+    private int unmatchQuantity;
+    private int modifyCancelQuantity;
     private String username;
-    private String stockCode;
-    private String subNo;
+    private String code;
+    private String subNumber;
     private String status;
 }
