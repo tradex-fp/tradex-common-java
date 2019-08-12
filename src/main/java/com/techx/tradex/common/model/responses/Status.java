@@ -7,6 +7,7 @@ import com.techx.tradex.common.model.kafka.DefaultPartitionBody;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.commons.collections.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +32,7 @@ public class Status implements DefaultPartitionBody {
     }
 
     public GeneralException create() {
-        if (this.params.isEmpty()) {
+        if (CollectionUtils.isEmpty(this.params)) {
             return new GeneralException(
                     this.code,
                     messageParams
