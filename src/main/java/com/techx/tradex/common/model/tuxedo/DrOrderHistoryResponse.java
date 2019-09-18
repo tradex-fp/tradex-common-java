@@ -7,6 +7,7 @@ public class DrOrderHistoryResponse {
     private String code;
     private String orderNumber;
     private String originalOrderNumber;
+    private String accountNumber;
     private String modifyCancelType;
     private String sellBuyType;
     private Integer orderQuantity;
