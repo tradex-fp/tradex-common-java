@@ -27,6 +27,6 @@ public class OrderHistoryResponse {
     private String branchCode;
 
     public String getNextKey() {
-        return this.orderDate + this.branchCode + this.matchedPrice;
+        return String.format("%s-%s-%s", this.orderDate ,this.branchCode ,this.matchedPrice);
     }
 }
