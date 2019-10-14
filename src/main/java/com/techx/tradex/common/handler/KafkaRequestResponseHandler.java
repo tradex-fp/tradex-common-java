@@ -17,6 +17,7 @@ import rx.subjects.Subject;
 import java.io.IOException;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 
@@ -32,6 +33,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     protected int defaultTimeout = 180000;
     protected String responseTopic;
     protected ConcurrentHashMap<String, Subject<Message, Message>> pendingSyncRequests = new ConcurrentHashMap<>();
+    protected ConcurrentHashMap<String, CompletableFuture<Message>> pendingAsyncRequests = new ConcurrentHashMap<>();
     protected ConcurrentHashMap<String, TimeoutData> timeoutChecks = new ConcurrentHashMap<>();
     protected Timer timeoutTimer = new Timer();
 
@@ -65,6 +67,26 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         return subject;
     }
 
+    public CompletableFuture<Message> sendAsyncRequest(String topic, String uri, String srcId, Object content) {
+        return this.sendAsyncRequest(topic, uri, srcId, content, null);
+    }
+
+    public CompletableFuture<Message> sendAsyncRequest(String topic, String uri, String srcId, Object content, Integer timeout) {
+        int timeOut = timeout == null ? defaultTimeout : timeout;
+        CompletableFuture<Message> future = new CompletableFuture<>();
+        Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
+        TimeoutData timeoutData = new TimeoutData(message.getMessageId(), timeOut);
+        pendingAsyncRequests.put(message.getMessageId(), future);
+        timeoutChecks.put(message.getMessageId(), timeoutData);
+        try {
+            sendOut.accept(new Pair<>(this.getTopic(topic), message));
+            this.checkTimeout(message.getMessageId(), timeout);
+        } catch (IOException e) {
+            future.completeExceptionally(e);
+        }
+        return future;
+    }
+
     public Message sendSyncRequest(String topic, String uri, String srcId, Object content) throws IOException, InterruptedException, ExecutionException {
         return this.sendSyncRequest(topic, uri, srcId, content, null);
     }
@@ -76,7 +98,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
         pendingSyncRequests.put(message.getMessageId(), subject);
         sendOut.accept(new Pair<>(this.getTopic(topic), message));
-        this.checkTimeout(message.getMessageId(), timeout, true);
+        this.checkTimeout(message.getMessageId(), timeout, 1);
         return result.getAndWait();
     }
 
@@ -144,6 +166,10 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         this.response(messageId, null, e, pendingRequests);
     }
 
+    private void responseErrorASync(String messageId, Throwable e, ConcurrentHashMap<String, CompletableFuture<Message>> pendingRequests) {
+        this.responseSync(messageId, null, e, pendingRequests);
+    }
+
     private void response(String messageId, Message message, Throwable e, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
         String msgId = messageId == null ? message.getMessageId() : messageId;
         Subject<Message, Message> subject = pendingRequests.get(msgId);
@@ -168,15 +194,35 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         }
     }
 
-    private void checkTimeout(String messageId, Integer timeout) {
-        this.checkTimeout(messageId, timeout, false);
+    private void responseSync(String messageId, Message message, Throwable e, ConcurrentHashMap<String, CompletableFuture<Message>> pendingRequests) {
+        String msgId = messageId == null ? message.getMessageId() : messageId;
+        CompletableFuture<Message> subject = pendingRequests.get(msgId);
+        if (subject != null) {
+            pendingRequests.remove(msgId);
+            if (message != null) {
+                subject.complete(message);
+            } else {
+                subject.completeExceptionally(e);
+            }
+        }
+        TimeoutData timeoutData = timeoutChecks.get(msgId);
+        if (timeoutData != null) {
+            timeoutData.cancel();
+            timeoutChecks.remove(msgId);
+        }
     }
 
-    private void checkTimeout(String messageId, Integer timeout, boolean isSync) {
+    private void checkTimeout(String messageId, Integer timeout) {
+        this.checkTimeout(messageId, timeout, 1);
+    }
+
+    private void checkTimeout(String messageId, Integer timeout, Integer mode) {
         int timeOut = timeout == null ? defaultTimeout : timeout;
         TimeoutData timeoutData = new TimeoutData(messageId, timeOut);
-        if (isSync) {
+        if (mode == 1) {
             timeoutData.sync();
+        } else if (mode == 2) {
+            timeoutData.async();
         }
         timeoutChecks.put(messageId, timeoutData);
         this.timeoutTimer.schedule(timeoutData, timeOut);
@@ -185,6 +231,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
 
     private class TimeoutData extends TimerTask {
         boolean isSynchronization = false;
+        boolean isAsync = false;
         String messageId;
 
         public TimeoutData(String messageId, int timeout) {
@@ -196,10 +243,17 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
             return this;
         }
 
+        public TimeoutData async() {
+            this.isAsync = true;
+            return this;
+        }
+
         @Override
         public void run() {
             if (isSynchronization) {
                 responseError(messageId, new QueryTimeoutException(), pendingSyncRequests);
+            } else if (isAsync) {
+                responseErrorASync(messageId, new QueryTimeoutException(), pendingAsyncRequests);
             } else {
                 responseError(messageId, new QueryTimeoutException(), pendingRequests);
             }
