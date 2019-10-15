@@ -80,7 +80,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         timeoutChecks.put(message.getMessageId(), timeoutData);
         try {
             sendOut.accept(new Pair<>(this.getTopic(topic), message));
-            this.checkTimeout(message.getMessageId(), timeout);
+            this.checkTimeout(message.getMessageId(), timeout, 2);
         } catch (IOException e) {
             future.completeExceptionally(e);
         }
@@ -150,12 +150,18 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
                 response(message, this.pendingRequests);
             } else if (this.pendingSyncRequests.containsKey(message.getMessageId())) {
                 response(message, this.pendingSyncRequests);
+            } else if (this.pendingAsyncRequests.containsKey(message.getMessageId())) {
+                responseAsync(message, this.pendingAsyncRequests);
             }
         }
     }
 
     public void setDefaultTimeout(int defaultTimeout) {
         this.defaultTimeout = defaultTimeout;
+    }
+
+    private void responseAsync(Message message, ConcurrentHashMap<String, CompletableFuture<Message>> pendingRequests) {
+        this.responseAsync(null, message, null, pendingRequests);
     }
 
     private void response(Message message, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
@@ -166,8 +172,8 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         this.response(messageId, null, e, pendingRequests);
     }
 
-    private void responseErrorASync(String messageId, Throwable e, ConcurrentHashMap<String, CompletableFuture<Message>> pendingRequests) {
-        this.responseSync(messageId, null, e, pendingRequests);
+    private void responseErrorAsync(String messageId, Throwable e, ConcurrentHashMap<String, CompletableFuture<Message>> pendingRequests) {
+        this.responseAsync(messageId, null, e, pendingRequests);
     }
 
     private void response(String messageId, Message message, Throwable e, ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests) {
@@ -194,7 +200,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         }
     }
 
-    private void responseSync(String messageId, Message message, Throwable e, ConcurrentHashMap<String, CompletableFuture<Message>> pendingRequests) {
+    private void responseAsync(String messageId, Message message, Throwable e, ConcurrentHashMap<String, CompletableFuture<Message>> pendingRequests) {
         String msgId = messageId == null ? message.getMessageId() : messageId;
         CompletableFuture<Message> subject = pendingRequests.get(msgId);
         if (subject != null) {
@@ -253,7 +259,7 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
             if (isSynchronization) {
                 responseError(messageId, new QueryTimeoutException(), pendingSyncRequests);
             } else if (isAsync) {
-                responseErrorASync(messageId, new QueryTimeoutException(), pendingAsyncRequests);
+                responseErrorAsync(messageId, new QueryTimeoutException(), pendingAsyncRequests);
             } else {
                 responseError(messageId, new QueryTimeoutException(), pendingRequests);
             }
