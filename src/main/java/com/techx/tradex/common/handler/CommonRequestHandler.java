@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 public class CommonRequestHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(CommonRequestHandler.class);
 
-    private LambdaExceptionUtil.Function_WithExceptions<Message, Observable, Exception> processWithException;
+    protected LambdaExceptionUtil.Function_WithExceptions<Message, Observable, Exception> processWithException;
     protected Function<Message, Observable> process;
 
     public CommonRequestHandler() {
@@ -62,6 +62,8 @@ public class CommonRequestHandler extends KafkaSendOutHandler {
                         data -> this.response(message, new Response<>(data)),
                         e -> this.response(message, getErrorMessage(e))
                 );
+            } catch (ForwardException e) {
+                log.warn("message {} is forwarded to {}", message.getMessageId(), e.getTopic());
             } catch (Exception e) {
                 log.error("exception while processing message", e);
                 this.response(message, getErrorMessage(e));
@@ -102,5 +104,26 @@ public class CommonRequestHandler extends KafkaSendOutHandler {
             }
         }
         return Response.fromException(e);
+    }
+
+    public static class ForwardException extends RuntimeException {
+        private String topic;
+        private Message msg;
+
+        public ForwardException(String topic, Message msg) {
+            this.topic = topic;
+            this.msg = msg;
+        }
+
+        public ForwardException() {
+        }
+
+        public String getTopic() {
+            return topic;
+        }
+
+        public Message getMsg() {
+            return msg;
+        }
     }
 }

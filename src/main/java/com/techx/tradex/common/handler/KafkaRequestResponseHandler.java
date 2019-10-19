@@ -51,6 +51,12 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         this.commonSendOut = commonSendOut;
     }
 
+    public void forward(String topic, String uri, Message msg) throws IOException {
+        msg.setUri(uri);
+        msg.setSourceId(msg.getSourceId() + "-" + this.sourceId);
+        this.sendOut.accept(new Pair<>(topic, msg));
+    }
+
     public Observable<Message> sendRequest(String topic, String uri, String srcId, Object content) throws IOException {
         return this.sendRequest(topic, uri, srcId, content, null);
     }
