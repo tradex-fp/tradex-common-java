@@ -100,13 +100,13 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         }
     }
 
-    private void response(Message message, Object data) {
+    protected void response(Message message, Object data) {
         if (message.getResponseDestination() != null) {
             this.response(message, new Response(data));
         }
     }
 
-    private void response(Message message, Throwable error) {
+    protected void response(Message message, Throwable error) {
         if (message.getResponseDestination() != null) {
             this.response(message, getErrorMessage(error));
         } else {
@@ -114,7 +114,7 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         }
     }
 
-    private void response(Message message, Response response) {
+    protected void response(Message message, Response response) {
         message.setMessageType(MessageTypeEnum.RESPONSE);
         message.setData(response);
         message.setUri(message.getResponseDestination().getUri());
@@ -125,7 +125,7 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         }
     }
 
-    private Response getErrorMessage(Throwable e) {
+    protected Response getErrorMessage(Throwable e) {
         if (e instanceof GeneralException) {
             if (((GeneralException) e).getSource() != null) {
                 log.error("error while processing request", ((GeneralException) e).getSource());
