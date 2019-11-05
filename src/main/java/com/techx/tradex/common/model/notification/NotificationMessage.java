@@ -16,6 +16,7 @@ public class NotificationMessage implements DefaultPartitionBody {
     private Map<String, Object> template;
     private String locale;
     private String configuration;
+    private String domain;
 
     public void add(String templateKey, Object data) {
         if (template == null) {
