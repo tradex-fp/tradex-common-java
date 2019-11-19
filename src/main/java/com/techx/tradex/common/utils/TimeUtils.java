@@ -114,7 +114,7 @@ public class TimeUtils {
         return DateUtils.truncatedCompareTo(date1, date2, Calendar.DATE);
     }
 
-    public static int compareWeeklyOnly(Date date1, Date date2) {
+    public static int compareWeekOnly(Date date1, Date date2) {
         Calendar cal1 = Calendar.getInstance();
         Calendar cal2 = Calendar.getInstance();
         cal1.setTime(date1);
@@ -122,7 +122,7 @@ public class TimeUtils {
         return cal1.get(Calendar.WEEK_OF_YEAR) - cal2.get(Calendar.WEEK_OF_YEAR);
     }
 
-    public static int compareMonthlyOnly(Date date1, Date date2) {
+    public static int compareMonthOnly(Date date1, Date date2) {
         return DateUtils.truncatedCompareTo(date1, date2, Calendar.MONTH);
     }
 
