@@ -114,6 +114,18 @@ public class TimeUtils {
         return DateUtils.truncatedCompareTo(date1, date2, Calendar.DATE);
     }
 
+    public static int compareWeekOnly(Date date1, Date date2) {
+        Calendar cal1 = Calendar.getInstance();
+        Calendar cal2 = Calendar.getInstance();
+        cal1.setTime(date1);
+        cal2.setTime(date2);
+        return cal1.get(Calendar.WEEK_OF_YEAR) - cal2.get(Calendar.WEEK_OF_YEAR);
+    }
+
+    public static int compareMonthOnly(Date date1, Date date2) {
+        return DateUtils.truncatedCompareTo(date1, date2, Calendar.MONTH);
+    }
+
     public static Date getCurrentDateFromTime(String time) {
         Calendar calendar = Calendar.getInstance();
         LocalTime localTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("HH:mm:ss"));
