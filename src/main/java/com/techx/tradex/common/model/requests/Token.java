@@ -37,5 +37,6 @@ public class Token {
         protected String agencyNumber;
         protected String caThumbprint;
         protected List<String> accountNumbers;
+        protected String fssTokenId;
     }
 }
