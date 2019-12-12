@@ -6,7 +6,6 @@ import com.techx.tradex.common.model.kafka.ResponseDestination;
 import com.techx.tradex.common.model.kafka.StreamMessage;
 import com.techx.tradex.common.utils.LambdaExceptionUtil;
 import com.techx.tradex.common.utils.Pair;
-import com.techx.tradex.common.utils.StringUtils;
 import lombok.Getter;
 import lombok.Setter;
 import org.slf4j.Logger;
@@ -107,9 +106,6 @@ public class KafkaSendOutHandler {
     }
 
     public String getTopic(String topic) {
-        if (StringUtils.isEmpty(commonSendOut)) {
-            return topic;
-        }
         return commonSendOut.replace("{topic}", topic);
     }
 
