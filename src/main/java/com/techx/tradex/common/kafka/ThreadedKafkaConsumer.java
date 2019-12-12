@@ -1,0 +1,73 @@
+package com.techx.tradex.common.kafka;
+
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.List;
+import java.util.Properties;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
+    private final static Logger log = LoggerFactory.getLogger(ThreadedKafkaConsumer.class);
+
+    private KafkaConsumer<K, V> consumer;
+    private ConsumerHandler<K, V> handler;
+    private BlockingQueue<ConsumerRecord<K, V>> queue;
+    private int maxThread;
+    private AtomicInteger totalThread = new AtomicInteger(0);
+
+    public ThreadedKafkaConsumer(String bootStrapServer, String groupId, List<String> topics, Properties properties, ConsumerHandler<K, V> handler, int maxThread) {
+        this.queue = new LinkedBlockingQueue<>();
+        this.handler = handler;
+        this.consumer = new KafkaConsumer<>(bootStrapServer, groupId, topics, properties, this);
+        this.maxThread = maxThread;
+        new Thread(consumer).start();
+    }
+
+    @Override
+    public void handle(ConsumerRecord<K, V> record) {
+        if (totalThread.get() < maxThread) {
+            new Thread(new HandleWorker<>(this)).start();
+            totalThread.incrementAndGet();
+        }
+        try {
+            this.queue.put(record);
+        } catch (Exception e) {
+            log.error("fail to put record to queue", e);
+        }
+    }
+
+    public static class HandleWorker<K, V> implements Runnable {
+        private ThreadedKafkaConsumer<K, V> consumer;
+        private ConsumerRecord<K, V> consumerRecord;
+
+        public HandleWorker(ThreadedKafkaConsumer<K, V> consumer) {
+            this.consumer = consumer;
+        }
+
+        @Override
+        public void run() {
+            while (true) {
+                try {
+                    this.consumerRecord = this.consumer.queue.poll(1000, TimeUnit.MILLISECONDS);
+                    if (consumerRecord != null) {
+                        try {
+                            this.consumer.handler.handle(consumerRecord);
+                        } catch (Exception e) {
+                            log.error("fail to handle record {} {}", consumerRecord, this.consumer.handler, e);
+                        }
+                        continue;
+                    }
+                } catch (Exception e) {
+                    log.error("fail to poll record from queue", e);
+                }
+                this.consumer.totalThread.decrementAndGet();
+                return;
+            }
+        }
+    }
+}
