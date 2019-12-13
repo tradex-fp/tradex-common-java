@@ -13,6 +13,7 @@ import java.util.Properties;
 public class KafkaConsumer<K, V> implements Runnable {
     private Consumer<K, V> consumer;
     private ConsumerHandler handler;
+    private boolean markAsStop = true;
 
     public KafkaConsumer(String bootStrapServer, String groupId, List<String> topics, Properties properties, ConsumerHandler<K, V> handler) {
         this.handler = handler;
@@ -31,9 +32,18 @@ public class KafkaConsumer<K, V> implements Runnable {
 
     @Override
     public void run() {
-        ConsumerRecords<K, V> records = consumer.poll(Duration.ofMillis(100));
-        for (ConsumerRecord<K, V> record : records) {
-            handler.handle(record);
+        while (true) {
+            if (this.markAsStop) {
+                break;
+            }
+            ConsumerRecords<K, V> records = consumer.poll(Duration.ofMillis(100));
+            for (ConsumerRecord<K, V> record : records) {
+                handler.handle(record);
+            }
         }
+    }
+
+    public void stop() {
+        this.markAsStop = true;
     }
 }

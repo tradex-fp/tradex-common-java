@@ -70,4 +70,8 @@ public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
             }
         }
     }
+
+    public void stop() {
+        this.consumer.stop();
+    }
 }

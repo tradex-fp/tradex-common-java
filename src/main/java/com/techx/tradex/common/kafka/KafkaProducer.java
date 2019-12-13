@@ -14,10 +14,11 @@ public class KafkaProducer<K, V> {
     public KafkaProducer(String bootStrapServer, String clientId, Properties properties) {
         Properties props = new Properties();
         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootStrapServer);
-        props.put(ProducerConfig.CLIENT_ID_CONFIG, clientId);
+        props.put(ProducerConfig.CLIENT_ID_CONFIG, clientId != null ? clientId : "" + System.currentTimeMillis());
         props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
         props.put(ProducerConfig.ACKS_CONFIG, "0");
+        props.putAll(properties);
         this.producer = new org.apache.kafka.clients.producer.KafkaProducer<>(props);
     }
 

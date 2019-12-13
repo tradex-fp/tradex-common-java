@@ -14,10 +14,11 @@ public abstract class KafkaRequestHandler extends BaseRequestHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaRequestHandler.class);
 
     private KafkaProducer<String, String> producer;
+    private ThreadedKafkaConsumer<String, String> consumer;
 
     public KafkaRequestHandler(ObjectMapper om, String bootStrapServer, String clusterId, int maxThread) {
         super(null, null);
-        this.producer = new KafkaProducer<>(bootStrapServer, clusterId, new Properties());
+        this.producer = new KafkaProducer<>(bootStrapServer, null, new Properties());
         this.sendOut = pair -> {
             Message msg = pair.getRight();
             String messageKey = msg.getMessageKey();
@@ -35,6 +36,10 @@ public abstract class KafkaRequestHandler extends BaseRequestHandler {
                 log.error("fail to parse message {}", record, e);
             }
         };
-        new ThreadedKafkaConsumer<>(bootStrapServer, clusterId, Arrays.asList(clusterId), new Properties(), handler, maxThread);
+        this.consumer = new ThreadedKafkaConsumer<>(bootStrapServer, clusterId, Arrays.asList(clusterId), new Properties(), handler, maxThread);
+    }
+
+    public void stop() {
+        this.consumer.stop();
     }
 }

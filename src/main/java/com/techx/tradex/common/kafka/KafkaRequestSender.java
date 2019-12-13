@@ -18,7 +18,7 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
 
     public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId) {
         super();
-        this.producer = new KafkaProducer<>(kafkaServers, clusterId, new Properties());
+        this.producer = new KafkaProducer<>(kafkaServers, null, new Properties());
         this.responseTopic = clusterId + "." + nodeId;
         this.sendOut = pair -> {
             Message msg = pair.getRight();
@@ -43,7 +43,11 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
                 log.error("fail to handle response: {}", msg);
             }
         };
-        this.consumer = new KafkaConsumer<>(kafkaServers, clusterId, Arrays.asList(this.responseTopic), new Properties(), handler);
+        this.consumer = new KafkaConsumer<>(kafkaServers, this.responseTopic, Arrays.asList(this.responseTopic), new Properties(), handler);
         new Thread(this.consumer).start();
+    }
+
+    public void stop() {
+        this.consumer.stop();
     }
 }
