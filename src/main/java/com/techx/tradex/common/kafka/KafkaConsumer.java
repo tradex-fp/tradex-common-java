@@ -5,15 +5,20 @@ import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.serialization.StringDeserializer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.util.List;
 import java.util.Properties;
 
 public class KafkaConsumer<K, V> implements Runnable {
+    private static final Logger log = LoggerFactory.getLogger(KafkaConsumer.class);
+
     private Consumer<K, V> consumer;
-    private ConsumerHandler handler;
-    private boolean markAsStop = true;
+    private ConsumerHandler<K, V> handler;
+    private boolean markAsStop = false;
+    private String key;
 
     public KafkaConsumer(String bootStrapServer, String groupId, List<String> topics, Properties properties, ConsumerHandler<K, V> handler) {
         this.handler = handler;
@@ -25,6 +30,8 @@ public class KafkaConsumer<K, V> implements Runnable {
         props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 2);
         props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, "true");
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "latest");//latest, earliest, none
+        this.key = bootStrapServer + "::" + topics.toString();
+        log.warn("init consume kafka {}", this.key);
         props.putAll(properties);
         consumer = new org.apache.kafka.clients.consumer.KafkaConsumer<>(props);
         consumer.subscribe(topics);
@@ -32,6 +39,7 @@ public class KafkaConsumer<K, V> implements Runnable {
 
     @Override
     public void run() {
+        log.warn("start consume kafka {}", this.key);
         while (true) {
             if (this.markAsStop) {
                 break;
