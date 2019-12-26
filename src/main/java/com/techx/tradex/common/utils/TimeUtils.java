@@ -12,6 +12,9 @@ import java.util.Date;
 public class TimeUtils {
 
     public static final long DAY_IN_MS = 86400000;
+    public static final String DATE_DISPLAY_FORMAT = "YYYYMMDD";
+    public static final String DATETIME_DISPLAY_FORMAT = "YYYYMMDDhhmmss";
+    public static final String TIME_DISPLAY_FORMAT = "hhmmss";
 
     public static Date todayBegin() {
         return startOfPrevious(0);
