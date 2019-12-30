@@ -73,6 +73,15 @@ public class KafkaSendOutHandler {
         return null;
     }
 
+    public void sendMiniMessageSafeNoResponse(String topic, String uri, Object content) {
+        try {
+            Message message = createMessage(null, uri, null, null, sourceId, content, false, null);
+            sendOut.accept(new Pair<>(this.getTopic(topic), message));
+        } catch (IOException e) {
+            log.error(e.getMessage(), e);
+        }
+    }
+
     public void sendMessageNoResponse(String topic, String uri, Object content) throws IOException {
         Message message = createMessage(MessageTypeEnum.MESSAGE, uri, null, null, sourceId, content, false);
         sendOut.accept(new Pair<>(this.getTopic(topic), message));
@@ -103,6 +112,20 @@ public class KafkaSendOutHandler {
             message.setResponseDestination(new ResponseDestination(responseTopic, responseUri));
         }
         message.setMessageId(UUID.randomUUID().toString());
+        return message;
+    }
+
+    protected Message createMessage(MessageTypeEnum type, String uri, String responseTopic
+            , String responseUri, String sourceId, Object content, boolean requireResponse, String messageId) {
+        Message message = new Message();
+        message.setData(content);
+        message.setMessageType(type);
+        message.setUri(uri);
+        message.setSourceId(sourceId);
+        if (requireResponse) {
+            message.setResponseDestination(new ResponseDestination(responseTopic, responseUri));
+        }
+        message.setMessageId(messageId);
         return message;
     }
 
