@@ -26,7 +26,11 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
             if (msgKey == null) {
                 msgKey = this.getMessageKey() + "";
             }
-            this.producer.send(new ProducerRecord<>(pair.getLeft(), msgKey, om.writeValueAsString(msg)));
+            String msgString = om.writeValueAsString(msg);
+            if (msg.isLog()) {
+                log.warn("send {} with data '{}'", pair.getLeft(), msgString);
+            }
+            this.producer.send(new ProducerRecord<>(pair.getLeft(), msgKey, msgString));
         };
         ConsumerHandler<String, String> handler = record -> {
             log.info("receive response: {}", record);
