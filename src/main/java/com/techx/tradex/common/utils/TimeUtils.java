@@ -139,7 +139,7 @@ public class TimeUtils {
         return calendar.getTime();
     }
 
-    public boolean isSameHourAndMinute(String time1, String time2) {
+    public static boolean isSameHourAndMinute(String time1, String time2) {
         String hourMinute1 = time1.substring(0, 4);
         String hourMinute2 = time2.substring(0, 4);
         return hourMinute1.equals(hourMinute2);
