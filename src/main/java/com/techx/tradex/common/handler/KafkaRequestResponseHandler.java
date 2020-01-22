@@ -130,15 +130,15 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     }
 
     public Message sendMessageSafe(String topic, String uri, Object content) {
-        return this.sendMessageSafe(topic, uri, content, this.responseTopic);
+        return this.sendMessageSafe(topic, uri, content, null);
     }
 
     public Message sendMessage(String topic, String uri, Object content) throws IOException {
-        return this.sendMessage(topic, uri, content, this.responseTopic);
+        return this.sendMessage(topic, uri, content, null);
     }
 
     public Message sendMessage(String topic, String uri, String sourceId, Object content) throws IOException {
-        return this.sendMessage(topic, uri, sourceId, content, this.responseTopic);
+        return this.sendMessage(topic, uri, sourceId, content, null);
     }
 
     public Observable sendRequestSafe(String topic, String uri, Object content) {

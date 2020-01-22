@@ -22,6 +22,14 @@ public class Message<T extends Object> {
     protected StreamState streamState;
     protected Integer streamIndex;
 
+    @JsonIgnore
+    protected boolean log;
+
+    public Message<T> log() {
+        this.log = true;
+        return this;
+    }
+
     public static <E> E getData(ObjectMapper objectMapper, Message message, Class<E> clazz) throws IOException {
         return objectMapper.readValue(objectMapper.writeValueAsBytes(message.getData()), clazz);
     }
