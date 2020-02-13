@@ -1,5 +1,6 @@
 package com.techx.tradex.common.model.requests;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 
@@ -9,4 +10,16 @@ public class DataRequest {
     protected Headers headers;
     protected String sourceIp;
     protected String deviceType;
+
+    @JsonIgnore
+    public String getUsername() {
+        if (this.headers != null) {
+            if (this.headers.getToken() != null) {
+                if (this.headers.getToken().getUserData() != null) {
+                    return this.getHeaders().getToken().getUserData().getUsername();
+                }
+            }
+        }
+        return null;
+    }
 }
