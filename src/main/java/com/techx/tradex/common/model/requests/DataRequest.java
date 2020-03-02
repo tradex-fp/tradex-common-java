@@ -16,7 +16,9 @@ public class DataRequest {
         if (this.headers != null) {
             if (this.headers.getToken() != null) {
                 if (this.headers.getToken().getUserData() != null) {
-                    return this.getHeaders().getToken().getUserData().getUsername();
+                    if (this.headers.getToken().getUserData().getUsername() != null) {
+                        return this.getHeaders().getToken().getUserData().getUsername().toLowerCase();
+                    }
                 }
             }
         }
