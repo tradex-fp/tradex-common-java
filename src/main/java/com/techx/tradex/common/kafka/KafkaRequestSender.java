@@ -18,7 +18,16 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
 
     public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId) {
         super();
-        this.producer = new KafkaProducer<>(kafkaServers, null, new Properties());
+        this.init(om, kafkaServers, clusterId, nodeId, false);
+    }
+
+    public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence) {
+        super();
+        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence);
+    }
+
+    private void init(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence) {
+        this.producer = new KafkaProducer<>(kafkaServers, null, new Properties(), enableIdempotence);
         this.responseTopic = clusterId + "." + nodeId;
         this.sendOut = pair -> {
             Message msg = pair.getRight();
