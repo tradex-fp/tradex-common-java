@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Properties;
 
 public abstract class KafkaRequestHandler extends BaseRequestHandler {
@@ -18,7 +19,16 @@ public abstract class KafkaRequestHandler extends BaseRequestHandler {
 
     public KafkaRequestHandler(ObjectMapper om, String bootStrapServer, String clusterId, int maxThread) {
         super(null, null);
-        this.producer = new KafkaProducer<>(bootStrapServer, null, new Properties());
+        this.init(om, bootStrapServer, clusterId, null, maxThread, null);
+    }
+
+    public KafkaRequestHandler(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer) {
+        super(null, null);
+        this.init(om, bootStrapServer, clusterId, topics, maxThread, producer);
+    }
+
+    private void init(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer) {
+        this.producer = producer == null ? new KafkaProducer<>(bootStrapServer, null, new Properties()) : producer;
         this.sendOut = pair -> {
             Message msg = pair.getRight();
             String messageKey = msg.getMessageKey();
@@ -36,7 +46,8 @@ public abstract class KafkaRequestHandler extends BaseRequestHandler {
                 log.error("fail to parse message {}", record, e);
             }
         };
-        this.consumer = new ThreadedKafkaConsumer<>(bootStrapServer, clusterId, Arrays.asList(clusterId), new Properties(), handler, maxThread);
+        List<String> consumeTopics = topics == null ? Arrays.asList(clusterId) : topics;
+        this.consumer = new ThreadedKafkaConsumer<>(bootStrapServer, clusterId, consumeTopics, new Properties(), handler, maxThread);
     }
 
     public void stop() {
