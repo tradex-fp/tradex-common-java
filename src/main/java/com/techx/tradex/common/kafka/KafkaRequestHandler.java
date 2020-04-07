@@ -35,7 +35,7 @@ public abstract class KafkaRequestHandler extends BaseRequestHandler {
             if (messageKey == null) {
                 messageKey = this.getMessageKey() + "";
             }
-            producer.send(new ProducerRecord<>(pair.getLeft(), messageKey, om.writeValueAsString(pair.getRight())));
+            this.producer.send(new ProducerRecord<>(pair.getLeft(), messageKey, om.writeValueAsString(pair.getRight())));
         };
         ConsumerHandler<String, String> handler = record -> {
             log.info("receive msg: {} with key {}", record.value(), record.key());
