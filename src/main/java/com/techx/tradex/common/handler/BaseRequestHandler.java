@@ -84,6 +84,8 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
                                 this.response(message, err);
                                 return null;
                             });
+                } else {
+                    this.response(message, result);
                 }
             } catch (Exception e) {
                 log.error("exception while processing message", e);
