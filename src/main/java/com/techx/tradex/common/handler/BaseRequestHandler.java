@@ -26,6 +26,9 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(BaseRequestHandler.class);
     private int expiredAt = 10000;
 
+    protected BaseRequestHandler() {
+    }
+
     public BaseRequestHandler(
             LambdaExceptionUtil.Consumer_WithExceptions<Pair<String, Message>, IOException> sendOut
             , String commonSendOut

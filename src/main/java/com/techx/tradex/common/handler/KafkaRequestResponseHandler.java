@@ -37,6 +37,10 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
     protected ConcurrentHashMap<String, TimeoutData> timeoutChecks = new ConcurrentHashMap<>();
     protected Timer timeoutTimer = new Timer();
 
+    public String getResponseTopic() {
+        return responseTopic;
+    }
+
     protected KafkaRequestResponseHandler() {
 
     }

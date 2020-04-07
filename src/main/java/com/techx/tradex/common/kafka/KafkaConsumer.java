@@ -9,18 +9,27 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
+import java.util.Collection;
 import java.util.List;
 import java.util.Properties;
 
 public class KafkaConsumer<K, V> implements Runnable {
     private static final Logger log = LoggerFactory.getLogger(KafkaConsumer.class);
 
-    private Consumer<K, V> consumer;
-    private ConsumerHandler<K, V> handler;
+    protected Consumer<K, V> consumer;
+    protected ConsumerHandler<K, V> handler;
     private boolean markAsStop = false;
-    private String key;
+    protected String key;
 
-    public KafkaConsumer(String bootStrapServer, String groupId, List<String> topics, Properties properties, ConsumerHandler<K, V> handler) {
+    protected KafkaConsumer() {
+
+    }
+
+    public KafkaConsumer(String bootStrapServer, String groupId, Collection<String> topics, Properties properties, ConsumerHandler<K, V> handler) {
+        this.init(bootStrapServer, groupId, topics, properties, handler);
+    }
+
+    protected void init(String bootStrapServer, String groupId, Collection<String> topics, Properties properties, ConsumerHandler<K, V> handler) {
         this.handler = handler;
         Properties props = new Properties();
         props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootStrapServer);

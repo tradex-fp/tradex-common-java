@@ -15,19 +15,38 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
 
     private KafkaProducer<String, String> producer;
     private KafkaConsumer<String, String> consumer;
+    private ConsumerHandler<String, String> handler;
+    private boolean enableLogging = true;
 
     public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId) {
         super();
-        this.init(om, kafkaServers, clusterId, nodeId, false);
+        this.init(om, kafkaServers, clusterId, nodeId, false, null, true);
     }
 
     public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence) {
         super();
-        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence);
+        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence, null, true);
     }
 
-    private void init(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence) {
-        this.producer = new KafkaProducer<>(kafkaServers, null, new Properties(), enableIdempotence);
+    public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence, KafkaProducer<String, String> producer, boolean createConsumer) {
+        super();
+        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence, producer, createConsumer);
+    }
+
+    public void setEnableLogging(boolean enableLogging) {
+        this.enableLogging = enableLogging;
+    }
+
+    private void init(
+            ObjectMapper om,
+            String kafkaServers,
+            String clusterId,
+            String nodeId,
+            boolean enableIdempotence,
+            KafkaProducer<String, String> producer,
+            boolean createConsumer
+    ) {
+        this.producer = producer != null ? producer : new KafkaProducer<>(kafkaServers, null, new Properties(), enableIdempotence);
         this.responseTopic = clusterId + "." + nodeId;
         this.sendOut = pair -> {
             Message msg = pair.getRight();
@@ -36,13 +55,15 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
                 msgKey = this.getMessageKey() + "";
             }
             String msgString = om.writeValueAsString(msg);
-            if (msg.isLog()) {
+            if (msg.isLog() || this.enableLogging) {
                 log.warn("send {} with data '{}'", pair.getLeft(), msgString);
             }
             this.producer.send(new ProducerRecord<>(pair.getLeft(), msgKey, msgString));
         };
-        ConsumerHandler<String, String> handler = record -> {
-            log.info("receive response: {}", record);
+        this.handler = record -> {
+            if (this.enableLogging) {
+                log.info("receive response: {}", record);
+            }
             Message msg;
             try {
                 msg = om.readValue(record.value(), Message.class);
@@ -56,11 +77,19 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
                 log.error("fail to handle response: {}", msg);
             }
         };
-        this.consumer = new KafkaConsumer<>(kafkaServers, this.responseTopic, Arrays.asList(this.responseTopic), new Properties(), handler);
-        new Thread(this.consumer).start();
+        if (createConsumer) {
+            this.consumer = new KafkaConsumer<>(kafkaServers, this.responseTopic, Arrays.asList(this.responseTopic), new Properties(), handler);
+            new Thread(this.consumer).start();
+        }
+    }
+
+    public ConsumerHandler<String, String> getHandler() {
+        return this.handler;
     }
 
     public void stop() {
-        this.consumer.stop();
+        if (this.consumer != null) {
+            this.consumer.stop();
+        }
     }
 }

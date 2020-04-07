@@ -14,20 +14,30 @@ import java.util.Properties;
 public abstract class KafkaRequestHandler extends BaseRequestHandler {
     private static final Logger log = LoggerFactory.getLogger(KafkaRequestHandler.class);
 
-    private KafkaProducer<String, String> producer;
-    private ThreadedKafkaConsumer<String, String> consumer;
+    protected KafkaProducer<String, String> producer;
+    protected ThreadedKafkaConsumer<String, String> consumer;
+    protected ConsumerHandler<String, String> handler;
+
+    protected KafkaRequestHandler() {
+
+    }
 
     public KafkaRequestHandler(ObjectMapper om, String bootStrapServer, String clusterId, int maxThread) {
         super(null, null);
-        this.init(om, bootStrapServer, clusterId, null, maxThread, null);
+        this.init(om, bootStrapServer, clusterId, null, maxThread, null, true);
     }
 
     public KafkaRequestHandler(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer) {
         super(null, null);
-        this.init(om, bootStrapServer, clusterId, topics, maxThread, producer);
+        this.init(om, bootStrapServer, clusterId, topics, maxThread, producer, true);
     }
 
-    private void init(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer) {
+    public KafkaRequestHandler(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer, boolean createConsumer) {
+        super(null, null);
+        this.init(om, bootStrapServer, clusterId, topics, maxThread, producer, createConsumer);
+    }
+
+    protected void init(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer, boolean createConsumer) {
         this.producer = producer == null ? new KafkaProducer<>(bootStrapServer, null, new Properties()) : producer;
         this.sendOut = pair -> {
             Message msg = pair.getRight();
@@ -35,9 +45,11 @@ public abstract class KafkaRequestHandler extends BaseRequestHandler {
             if (messageKey == null) {
                 messageKey = this.getMessageKey() + "";
             }
-            this.producer.send(new ProducerRecord<>(pair.getLeft(), messageKey, om.writeValueAsString(pair.getRight())));
+            String responseMsg = om.writeValueAsString(pair.getRight());
+            log.info("response msg: {} with key {}", responseMsg, messageKey);
+            this.producer.send(new ProducerRecord<>(pair.getLeft(), messageKey, responseMsg));
         };
-        ConsumerHandler<String, String> handler = record -> {
+        this.handler = record -> {
             log.info("receive msg: {} with key {}", record.value(), record.key());
             try {
                 Message msg = om.readValue(record.value(), Message.class);
@@ -47,10 +59,18 @@ public abstract class KafkaRequestHandler extends BaseRequestHandler {
             }
         };
         List<String> consumeTopics = topics == null ? Arrays.asList(clusterId) : topics;
-        this.consumer = new ThreadedKafkaConsumer<>(bootStrapServer, clusterId, consumeTopics, new Properties(), handler, maxThread);
+        if (createConsumer) {
+            this.consumer = new ThreadedKafkaConsumer<>(bootStrapServer, clusterId, consumeTopics, new Properties(), handler, maxThread);
+        }
+    }
+
+    public ConsumerHandler<String, String> getHandler() {
+        return handler;
     }
 
     public void stop() {
-        this.consumer.stop();
+        if (this.consumer != null) {
+            this.consumer.stop();
+        }
     }
 }

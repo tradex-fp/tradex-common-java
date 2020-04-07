@@ -4,6 +4,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.BlockingQueue;
@@ -20,7 +21,15 @@ public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
     private int maxThread;
     private AtomicInteger totalThread = new AtomicInteger(0);
 
+    protected ThreadedKafkaConsumer() {
+
+    }
+
     public ThreadedKafkaConsumer(String bootStrapServer, String groupId, List<String> topics, Properties properties, ConsumerHandler<K, V> handler, int maxThread) {
+        this.init(bootStrapServer, groupId, topics, properties, handler, maxThread);
+    }
+
+    protected void init(String bootStrapServer, String groupId, Collection<String> topics, Properties properties, ConsumerHandler<K, V> handler, int maxThread) {
         this.queue = new LinkedBlockingQueue<>();
         this.handler = handler;
         this.consumer = new KafkaConsumer<>(bootStrapServer, groupId, topics, properties, this);
