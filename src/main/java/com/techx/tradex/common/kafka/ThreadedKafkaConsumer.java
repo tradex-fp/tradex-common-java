@@ -19,7 +19,9 @@ public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
     private ConsumerHandler<K, V> handler;
     private BlockingQueue<ConsumerRecord<K, V>> queue;
     private int maxThread;
+    private Thread permanentThread;
     private AtomicInteger totalThread = new AtomicInteger(0);
+    private AtomicInteger numberOfProcessingRecord = new AtomicInteger(0);
 
     protected ThreadedKafkaConsumer() {
 
@@ -39,8 +41,13 @@ public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
 
     @Override
     public void handle(ConsumerRecord<K, V> record) {
-        if (totalThread.get() < maxThread) {
-            new Thread(new HandleWorker<>(this)).start();
+        if (this.numberOfProcessingRecord.get() >= totalThread.get() && totalThread.get() < maxThread) {
+            boolean isPermanent = permanentThread == null;
+            Thread thread = new Thread(new HandleWorker<>(this, isPermanent));
+            if (isPermanent) {
+                this.permanentThread = thread;
+            }
+            thread.start();
             totalThread.incrementAndGet();
         }
         try {
@@ -53,9 +60,11 @@ public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
     public static class HandleWorker<K, V> implements Runnable {
         private ThreadedKafkaConsumer<K, V> consumer;
         private ConsumerRecord<K, V> consumerRecord;
+        private boolean isPermanent;
 
-        public HandleWorker(ThreadedKafkaConsumer<K, V> consumer) {
+        public HandleWorker(ThreadedKafkaConsumer<K, V> consumer, boolean isPermanent) {
             this.consumer = consumer;
+            this.isPermanent = isPermanent;
         }
 
         @Override
@@ -64,18 +73,22 @@ public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
                 try {
                     this.consumerRecord = this.consumer.queue.poll(1000, TimeUnit.MILLISECONDS);
                     if (consumerRecord != null) {
+                        this.consumer.numberOfProcessingRecord.incrementAndGet();
                         try {
                             this.consumer.handler.handle(consumerRecord);
                         } catch (Exception e) {
                             log.error("fail to handle record {} {}", consumerRecord, this.consumer.handler, e);
                         }
+                        this.consumer.numberOfProcessingRecord.decrementAndGet();
                         continue;
                     }
                 } catch (Exception e) {
                     log.error("fail to poll record from queue", e);
                 }
-                this.consumer.totalThread.decrementAndGet();
-                return;
+                if (!this.isPermanent) {
+                    this.consumer.totalThread.decrementAndGet();
+                    return;
+                }
             }
         }
     }
