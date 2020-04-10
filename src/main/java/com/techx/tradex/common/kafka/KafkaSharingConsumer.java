@@ -10,7 +10,7 @@ public class KafkaSharingConsumer<K, V> extends ThreadedKafkaConsumer<K, V> {
     private String groupId;
     private Properties properties;
     private Map<String, ConsumerHandler<K, V>> topics;
-    private ConsumerHandler<K, V> handler;
+    protected ConsumerHandler<K, V> handler;
     private int maxThread;
 
     public KafkaSharingConsumer(String bootStrapServer, String groupId, Properties properties, Map<String, ConsumerHandler<K, V>> topics, int maxThread) {
@@ -27,11 +27,15 @@ public class KafkaSharingConsumer<K, V> extends ThreadedKafkaConsumer<K, V> {
     }
 
     public void init() {
+        this.createHandler();
+        super.init(bootStrapServer, groupId, topics.keySet(), properties, this.handler, this.maxThread);
+    }
+
+    protected void createHandler() {
         this.handler = record -> {
             String topic = record.topic();
             ConsumerHandler<K, V> handler = topics.get(topic);
             handler.handle(record);
         };
-        super.init(bootStrapServer, groupId, topics.keySet(), properties, this.handler, this.maxThread);
     }
 }
