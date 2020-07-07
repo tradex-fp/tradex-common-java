@@ -144,4 +144,11 @@ public class TimeUtils {
         String hourMinute2 = time2.substring(0, 4);
         return hourMinute1.equals(hourMinute2);
     }
+
+    public static boolean isWeekend(Date date) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        return calendar.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY
+                || calendar.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY;
+    }
 }
