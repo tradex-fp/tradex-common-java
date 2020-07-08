@@ -75,6 +75,13 @@ public class TimeUtils {
         return cal.getTime();
     }
 
+    public static Date removeMillisecond(Date date) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+
     public static Date getEndOfWeek(Date date) {
         Calendar c = Calendar.getInstance();
         c.setTime(date);
