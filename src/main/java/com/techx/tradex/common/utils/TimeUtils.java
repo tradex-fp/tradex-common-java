@@ -54,6 +54,16 @@ public class TimeUtils {
         return c.getTime();
     }
 
+    public static Date getEndOfDateWithoutMilis(Date date) {
+        Calendar c = Calendar.getInstance();
+        c.setTime(date);
+        c.set(Calendar.HOUR_OF_DAY, 23);
+        c.set(Calendar.MINUTE, 59);
+        c.set(Calendar.SECOND, 59);
+        c.set(Calendar.MILLISECOND, 0);
+        return c.getTime();
+    }
+
     public static Date getStartOfDate(Date date) {
         Calendar c = Calendar.getInstance();
         c.setTime(date);
