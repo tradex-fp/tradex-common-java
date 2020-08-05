@@ -54,7 +54,7 @@ public class TimeUtils {
         return c.getTime();
     }
 
-    public static Date getEndOfDateWithoutMilis(Date date) {
+    public static Date getEndOfDateWithoutMillis(Date date) {
         Calendar c = Calendar.getInstance();
         c.setTime(date);
         c.set(Calendar.HOUR_OF_DAY, 23);
