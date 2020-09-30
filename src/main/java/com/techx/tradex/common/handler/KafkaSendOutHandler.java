@@ -126,7 +126,7 @@ public class KafkaSendOutHandler {
         message.setUri(uri);
         message.setMessageType(type);
         message.setSourceId(sourceId);
-        if (requireResponse) {
+        if (requireResponse && responseTopic != null && !responseTopic.isEmpty()) {
             message.setResponseDestination(new ResponseDestination(responseTopic, responseUri));
         }
         message.setMessageId(UUID.randomUUID().toString());

@@ -120,6 +120,9 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
     }
 
     protected void response(Message message, Response response) {
+        if (message.getResponseDestination() == null || message.getResponseDestination().getTopic() == null || message.getResponseDestination().getTopic().isEmpty()) {
+            return;
+        }
         message.setMessageType(MessageTypeEnum.RESPONSE);
         message.setData(response);
         message.setUri(message.getResponseDestination().getUri());
