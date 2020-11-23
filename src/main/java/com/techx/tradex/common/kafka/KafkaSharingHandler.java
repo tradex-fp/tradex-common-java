@@ -45,7 +45,7 @@ public class KafkaSharingHandler extends KafkaSharingConsumer<String, String> {
             try {
                 msg = objectMapper.readValue(msgString, handler.getTypeRef());
             } catch (Exception e) {
-                log.error("fail to decode message {}", msgString);
+                log.error("fail to decode message {}, {}", msgString, e);
                 return;
             }
             handler.handle(msg);
@@ -54,6 +54,7 @@ public class KafkaSharingHandler extends KafkaSharingConsumer<String, String> {
 
     public interface Handler<T> {
         void handle(Message<T> message);
+
         TypeReference<Message<T>> getTypeRef();
     }
 }
