@@ -9,4 +9,5 @@ public class Headers {
     protected Token token;
     protected Token secToken;
     protected String acceptLanguage;
+    protected String platform;
 }
