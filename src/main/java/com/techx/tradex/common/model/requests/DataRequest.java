@@ -24,4 +24,18 @@ public class DataRequest {
         }
         return null;
     }
+
+    @JsonIgnore
+    public String getUsernameUpperCase() {
+        if (this.headers != null) {
+            if (this.headers.getToken() != null) {
+                if (this.headers.getToken().getUserData() != null) {
+                    if (this.headers.getToken().getUserData().getUsername() != null) {
+                        return this.getHeaders().getToken().getUserData().getUsername().toUpperCase();
+                    }
+                }
+            }
+        }
+        return null;
+    }
 }
