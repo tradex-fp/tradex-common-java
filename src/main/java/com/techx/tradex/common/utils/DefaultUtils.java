@@ -55,6 +55,11 @@ public class DefaultUtils {
         return sdf;
     }
 
+    public static final SimpleDateFormat TIME_FORMAT() {
+        SimpleDateFormat sdf = new SimpleDateFormat(TIME_FORMAT_STR);
+        return sdf;
+    }
+
     public static final SimpleDateFormat TIME_DATE_FORMAT() {
         return new SimpleDateFormat(DATE_TIME_FORMAT_STR);
     }
