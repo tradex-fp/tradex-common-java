@@ -20,17 +20,22 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
 
     public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId) {
         super();
-        this.init(om, kafkaServers, clusterId, nodeId, false, null, true);
+        this.init(om, kafkaServers, clusterId, nodeId, false, null, true, null);
     }
 
     public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence) {
         super();
-        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence, null, true);
+        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence, null, true, null);
+    }
+
+    public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence, Properties producerProperties, boolean createConsumer) {
+        super();
+        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence, producer, createConsumer, producerProperties);
     }
 
     public KafkaRequestSender(ObjectMapper om, String kafkaServers, String clusterId, String nodeId, boolean enableIdempotence, KafkaProducer<String, String> producer, boolean createConsumer) {
         super();
-        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence, producer, createConsumer);
+        this.init(om, kafkaServers, clusterId, nodeId, enableIdempotence, producer, createConsumer, null);
     }
 
     public void setEnableLogging(boolean enableLogging) {
@@ -44,9 +49,11 @@ public class KafkaRequestSender extends KafkaRequestResponseHandler {
             String nodeId,
             boolean enableIdempotence,
             KafkaProducer<String, String> producer,
-            boolean createConsumer
+            boolean createConsumer,
+            Properties producerProperties
     ) {
-        this.producer = producer != null ? producer : new KafkaProducer<>(kafkaServers, null, new Properties(), enableIdempotence);
+        this.producer = producer != null ? producer : new KafkaProducer<>(kafkaServers, null,
+                producerProperties == null ? new Properties(): producerProperties, enableIdempotence);
         this.responseTopic = clusterId + "." + nodeId;
         this.sendOut = pair -> {
             Message msg = pair.getRight();
