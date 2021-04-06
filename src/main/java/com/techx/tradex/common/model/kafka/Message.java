@@ -3,10 +3,10 @@ package com.techx.tradex.common.model.kafka;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.techx.tradex.common.handler.KafkaSendOutHandler;
 import lombok.Data;
 
 import java.io.IOException;
-import java.util.UUID;
 
 @Data
 public class Message<T extends Object> {
@@ -50,7 +50,7 @@ public class Message<T extends Object> {
     protected static <T> void update(Message<T> message, String uri, String sourceId, T data) {
         message.setMessageType(MessageTypeEnum.MESSAGE);
         message.setSourceId(sourceId);
-        message.setMessageId(UUID.randomUUID().toString());
+        message.setMessageId(String.valueOf(KafkaSendOutHandler.messageId.incrementAndGet()));
         message.setUri(uri);
         message.setResponseDestination(null);
         message.setT(System.currentTimeMillis());

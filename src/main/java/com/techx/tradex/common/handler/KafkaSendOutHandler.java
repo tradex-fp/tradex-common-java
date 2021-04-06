@@ -17,14 +17,16 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Stream;
 
 public class KafkaSendOutHandler {
+    public static final AtomicLong messageId = new AtomicLong(System.currentTimeMillis());
     private static final Logger log = LoggerFactory.getLogger(KafkaSendOutHandler.class);
     private static final Integer MAX_MESSAGE_KEY = Integer.MAX_VALUE;
+
 
     protected ConcurrentHashMap<String, Subject<Message, Message>> pendingRequests = new ConcurrentHashMap<>();
     protected AtomicInteger messageKey = new AtomicInteger(0);
@@ -129,7 +131,7 @@ public class KafkaSendOutHandler {
         if (requireResponse && responseTopic != null && !responseTopic.isEmpty()) {
             message.setResponseDestination(new ResponseDestination(responseTopic, responseUri));
         }
-        message.setMessageId(UUID.randomUUID().toString());
+        message.setMessageId(String.valueOf(messageId.incrementAndGet()));
         return message;
     }
 
