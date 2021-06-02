@@ -40,7 +40,7 @@ public class KafkaConsumer<K, V> implements Runnable {
         props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, "true");
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "latest");//latest, earliest, none
         this.key = bootStrapServer + "::" + topics.toString();
-        log.warn("init consume kafka {}", this.key);
+        log.warn("init consume kafka {} _ group {}", this.key, groupId);
         props.putAll(properties);
         consumer = new org.apache.kafka.clients.consumer.KafkaConsumer<>(props);
         consumer.subscribe(topics);
