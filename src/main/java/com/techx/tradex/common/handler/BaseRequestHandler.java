@@ -138,6 +138,7 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         if (e instanceof CompletionException && e.getCause() != null) {
             return this.getErrorMessage(e.getCause());
         }
+
         if (e instanceof GeneralException) {
             if (((GeneralException) e).getSource() != null) {
                 log.error("error while processing request", ((GeneralException) e).getSource());
