@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import rx.Observable;
 
 import java.io.IOException;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.CompletionStage;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -134,6 +135,9 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
     }
 
     protected Response getErrorMessage(Throwable e) {
+        if (e instanceof CompletionException && e.getCause() != null) {
+            return this.getErrorMessage(e.getCause());
+        }
         if (e instanceof GeneralException) {
             if (((GeneralException) e).getSource() != null) {
                 log.error("error while processing request", ((GeneralException) e).getSource());
