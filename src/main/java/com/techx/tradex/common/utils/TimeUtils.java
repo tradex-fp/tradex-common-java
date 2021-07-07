@@ -168,4 +168,9 @@ public class TimeUtils {
         return calendar.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY
                 || calendar.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY;
     }
+
+    public static Date timestampToDate(long time) {
+        Timestamp timestamp = new Timestamp(time);
+        return new Date(timestamp.getTime());
+    }
 }
