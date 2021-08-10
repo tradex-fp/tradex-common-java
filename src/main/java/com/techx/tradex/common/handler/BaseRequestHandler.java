@@ -23,7 +23,7 @@ import java.util.function.Supplier;
  * This class is used when you want handle request and send back response
  * To use this class. extend it and provide the sendOut
  */
-public abstract class BaseRequestHandler extends KafkaSendOutHandler {
+public abstract class BaseRequestHandler<T extends Message> extends KafkaSendOutHandler {
     private static final Logger log = LoggerFactory.getLogger(BaseRequestHandler.class);
     private int expiredAt = 10000;
 
@@ -39,10 +39,10 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
     }
 
     // need to override this method
-    protected abstract Object handle(Message message);
+    protected abstract Object handle(T message);
 
-    public void process(Supplier<Message> messageProvider, Consumer<Exception> logError) {
-        Message message = messageProvider.get();
+    public void process(Supplier<T> messageProvider, Consumer<Exception> logError) {
+        T message = messageProvider.get();
         this.process(message, logError);
     }
 
@@ -50,11 +50,11 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         this.expiredAt = expiredAt;
     }
 
-    public void process(Message message) {
+    public void process(T message) {
         this.process(message, null);
     }
 
-    public void process(Message message, Consumer<Exception> logError) {
+    public void process(T message, Consumer<Exception> logError) {
         try {
             if (this.expiredAt > 0 && message.getT() != null && message.getT() > 0
                     && System.currentTimeMillis() - message.getT() > this.expiredAt) {
@@ -106,13 +106,13 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         }
     }
 
-    protected void response(Message message, Object data) {
+    protected void response(T message, Object data) {
         if (message.getResponseDestination() != null) {
             this.response(message, new Response(data));
         }
     }
 
-    protected void response(Message message, Throwable error) {
+    protected void response(T message, Throwable error) {
         if (message.getResponseDestination() != null) {
             this.response(message, getErrorMessage(error));
         } else {
@@ -120,7 +120,7 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         }
     }
 
-    protected void response(Message message, Response response) {
+    protected void response(T message, Response response) {
         if (message.getResponseDestination() == null || message.getResponseDestination().getTopic() == null || message.getResponseDestination().getTopic().isEmpty()) {
             return;
         }
@@ -130,7 +130,7 @@ public abstract class BaseRequestHandler extends KafkaSendOutHandler {
         try {
             this.sendOut.accept(new Pair<>(this.getTopic(message.getResponseDestination().getTopic()), message));
         } catch (Exception e) {
-            log.error("error while sending ou response", e);
+            log.error("error while sending out response", e);
         }
     }
 

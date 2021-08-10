@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
 
-public abstract class KafkaRequestHandler extends BaseRequestHandler {
+public abstract class KafkaRequestHandler extends BaseRequestHandler<Message> {
     private static final Logger log = LoggerFactory.getLogger(KafkaRequestHandler.class);
 
     protected KafkaProducer<String, String> producer;
