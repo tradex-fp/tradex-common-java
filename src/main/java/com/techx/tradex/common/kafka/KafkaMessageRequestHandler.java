@@ -36,14 +36,16 @@ public abstract class KafkaMessageRequestHandler extends BaseRequestHandler<Requ
         this.init(om, bootStrapServer, clusterId, topics, maxThread, producer, createConsumer);
     }
 
-    protected abstract Map<String, Controller> getControllerMap();
-
-    protected void init(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer, boolean createConsumer) {
-        RequestHandlerMessageDeserializer.objectMapper = om;
-        this.controllerMap = this.getControllerMap();
+    protected void setControllerMap(Map<String, Controller> controllerMap) {
+        this.controllerMap = controllerMap;
         Map<String, Class> classMap = new HashMap<>();
         this.controllerMap.forEach((k, v) -> classMap.put(k, v.getClazz()));
         RequestHandlerMessageDeserializer.classMap = classMap;
+
+    }
+
+    protected void init(ObjectMapper om, String bootStrapServer, String clusterId, List<String> topics, int maxThread, KafkaProducer<String, String> producer, boolean createConsumer) {
+        RequestHandlerMessageDeserializer.objectMapper = om;
         this.producer = producer == null ? new KafkaProducer<>(bootStrapServer, null, new Properties()) : producer;
         this.sendOut = pair -> {
             Message msg = pair.getRight();
