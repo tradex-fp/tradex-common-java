@@ -38,5 +38,6 @@ public class Token {
         protected String caThumbprint;
         protected List<String> accountNumbers;
         protected String fssTokenId;
+        protected String deviceId;
     }
 }
