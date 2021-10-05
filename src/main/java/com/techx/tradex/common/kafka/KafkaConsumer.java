@@ -19,6 +19,7 @@ public class KafkaConsumer<K, V> implements Runnable {
     protected Consumer<K, V> consumer;
     protected ConsumerHandler<K, V> handler;
     private boolean markAsStop = false;
+    private boolean realStop = false;
     protected String key;
 
     protected KafkaConsumer() {
@@ -51,6 +52,7 @@ public class KafkaConsumer<K, V> implements Runnable {
         log.warn("start consume kafka {}", this.key);
         while (true) {
             if (this.markAsStop) {
+                this.realStop = true;
                 break;
             }
             ConsumerRecords<K, V> records = consumer.poll(Duration.ofMillis(100));
@@ -62,5 +64,13 @@ public class KafkaConsumer<K, V> implements Runnable {
 
     public void stop() {
         this.markAsStop = true;
+    }
+
+    public boolean isMarkAsStop() {
+        return markAsStop;
+    }
+
+    public boolean isRealStop() {
+        return realStop;
     }
 }

@@ -96,4 +96,13 @@ public class ThreadedKafkaConsumer<K, V> implements ConsumerHandler<K, V> {
     public void stop() {
         this.consumer.stop();
     }
+
+
+    public boolean isMarkAsStop() {
+        return this.consumer.isMarkAsStop();
+    }
+
+    public boolean isRealStop() {
+        return this.consumer.isRealStop();
+    }
 }
