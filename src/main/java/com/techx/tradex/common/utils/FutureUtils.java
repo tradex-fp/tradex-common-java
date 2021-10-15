@@ -13,6 +13,12 @@ public class FutureUtils {
         return allOf(stream, false);
     }
 
+    public static <T> CompletableFuture<T> completeExceptionally(Throwable e) {
+        CompletableFuture<T> fut = new CompletableFuture<T>();
+        fut.completeExceptionally(e);
+        return fut;
+    }
+
     public static CompletableFuture<Results<Object>> allOfMix(Stream<CompletableFuture<?>> stream) {
         Results<Object> results = new Results<>();
         CompletableFuture<Results<Object>> future = new CompletableFuture<>();
