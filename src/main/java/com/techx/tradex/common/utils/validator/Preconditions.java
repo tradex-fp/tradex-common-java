@@ -1,8 +1,7 @@
 package com.techx.tradex.common.utils.validator;
 
 import com.techx.tradex.common.exceptions.GeneralException;
-
-import javax.annotation.Nullable;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 public final class Preconditions {
 	private Preconditions() {}
