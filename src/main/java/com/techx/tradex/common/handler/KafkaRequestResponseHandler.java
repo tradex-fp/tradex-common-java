@@ -77,6 +77,27 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         return subject;
     }
 
+    public CompletableFuture<Message> sendAsyncRequestNoTran(String topic, String uri, String srcId, Object content,String txid) {
+        return this.sendAsyncRequestNoTran(topic, uri, srcId, content, null,txid);
+    }
+
+    public CompletableFuture<Message> sendAsyncRequestNoTran(String topic, String uri, String srcId, Object content, Integer timeout,String txid) {
+        int timeOut = timeout == null ? defaultTimeout : timeout;
+        CompletableFuture<Message> future = new CompletableFuture<>();
+        Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
+        TimeoutData timeoutData = new TimeoutData(message.getMessageId(), timeOut);
+        message.setTransactionId(txid);
+        pendingAsyncRequests.put(message.getMessageId(), future);
+        timeoutChecks.put(message.getMessageId(), timeoutData);
+        try {
+            sendOut.accept(new Pair<>(this.getTopic(topic), message));
+            this.checkTimeout(message.getMessageId(), timeout, 2);
+        } catch (IOException e) {
+            future.completeExceptionally(e);
+        }
+        return future;
+    }
+
     public CompletableFuture<Message> sendAsyncRequest(String topic, String uri, String srcId, Object content) {
         return this.sendAsyncRequest(topic, uri, srcId, content, null);
     }
