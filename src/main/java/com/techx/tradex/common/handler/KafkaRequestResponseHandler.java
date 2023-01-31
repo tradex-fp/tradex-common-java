@@ -133,6 +133,23 @@ public class KafkaRequestResponseHandler extends KafkaSendOutHandler {
         return result.getAndWait();
     }
 
+    public Message sendSyncRequestNoTran(String topic, String uri, String srcId,String txid, Object content) throws IOException, InterruptedException, ExecutionException {
+        return this.sendSyncRequestNoTran(topic, uri, srcId,txid, content, null);
+    }
+
+    public Message sendSyncRequestNoTran(String topic, String uri, String srcId,String txid, Object content, Integer timeout) throws IOException, InterruptedException, ExecutionException {
+        FutureResult<Message> result = new FutureResult();
+        AsyncSubject<Message> subject = AsyncSubject.create();
+        subject.subscribe(result::setResult, result::setException);
+        Message message = createMessage(MessageTypeEnum.REQUEST, uri, responseTopic, srcId, content);
+        message.setTransactionId(txid);
+        pendingSyncRequests.put(message.getMessageId(), subject);
+        sendOut.accept(new Pair<>(this.getTopic(topic), message));
+        this.checkTimeout(message.getMessageId(), timeout, 1);
+        return result.getAndWait();
+    }
+
+
     public Observable<Message> sendRequest(String topic, String uri, Object content) throws IOException {
         return this.sendRequest(topic, uri, this.sourceId, content);
     }
