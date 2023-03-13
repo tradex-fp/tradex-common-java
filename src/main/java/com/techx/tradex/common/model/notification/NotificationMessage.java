@@ -18,6 +18,7 @@ public class NotificationMessage implements DefaultPartitionBody {
     private String configuration;
     private String domain;
     private String type;
+    private String url;
 
     public void add(String templateKey, Object data) {
         if (template == null) {
