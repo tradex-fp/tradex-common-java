@@ -10,6 +10,7 @@ public class DataRequest {
     protected Headers headers;
     protected String sourceIp;
     protected String deviceType;
+    protected String rid;
 
     @JsonIgnore
     public String getUsername() {
